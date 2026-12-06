@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Configuration d'artefact SignPath, slug « voice-exe ».
+  Artefact reçu : l'artefact GitHub « voice-exe-non-signe », une archive ZIP
+  qui contient seulement voice.exe (première demande de signature de
+  .github/workflows/build.yml).
+  Restrictions de métadonnées : nom de produit Voice, version de produit égale
+  au paramètre « version » envoyé par le workflow (champ version de
+  src-tauri/tauri.conf.json).
+-->
+<artifact-configuration xmlns="http://signpath.io/artifact-configuration/v1">
+  <parameters>
+    <parameter name="version" required="true" />
+  </parameters>
+  <zip-file>
+    <pe-file path="voice.exe" product-name="Voice" product-version="${version}">
+      <authenticode-sign />
+    </pe-file>
+  </zip-file>
+</artifact-configuration>

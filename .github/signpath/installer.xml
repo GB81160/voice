@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Configuration d'artefact SignPath, slug « installer ».
+  Artefact reçu : l'artefact GitHub « voice-installateur-non-signe », une
+  archive ZIP qui contient seulement l'installateur NSIS
+  Voice_<version>_x64-setup.exe (seconde demande de signature de
+  .github/workflows/build.yml). Seul l'installateur est signé : SignPath ne
+  signe pas les fichiers à l'intérieur d'un installateur NSIS, et voice.exe y
+  est déjà signé par la première demande.
+  Restrictions de métadonnées : nom de produit Voice, version de produit égale
+  au paramètre « version » envoyé par le workflow.
+-->
+<artifact-configuration xmlns="http://signpath.io/artifact-configuration/v1">
+  <parameters>
+    <parameter name="version" required="true" />
+  </parameters>
+  <zip-file>
+    <pe-file path="Voice_${version}_x64-setup.exe" product-name="Voice" product-version="${version}">
+      <authenticode-sign />
+    </pe-file>
+  </zip-file>
+</artifact-configuration>

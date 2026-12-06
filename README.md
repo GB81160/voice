@@ -43,6 +43,12 @@ L'installateur embarque tout ce qu'il faut (runtime Visual C++, `llama-server`).
 | Nettoyage et mode commande | K2 Horizon 7B | 5,6 Go |
 | Nettoyage et mode commande | LFM3 1.7B (petites cartes) | 1,1 Go |
 
+## Signature
+
+Les installateurs publiés dans les versions (Releases) sont construits par GitHub Actions à partir de ce dépôt ([`.github/workflows/build.yml`](.github/workflows/build.yml)). Les versions signées le sont avec un certificat de SignPath Foundation, après approbation manuelle de chaque demande. Ce qui est signé, les rôles et la confidentialité sont décrits dans la [Code signing policy](CODE_SIGNING_POLICY.md).
+
+Free code signing provided by [SignPath.io](https://about.signpath.io/), certificate by [SignPath Foundation](https://signpath.org/).
+
 ## Compiler Voice
 
 Voir [BUILD.md](BUILD.md).
