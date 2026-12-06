@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <!-- Icône de Voice : carré accent de la charte (#df9654), V couleur encre (#282624). -->
+  <rect x="0" y="0" width="1024" height="1024" rx="88" ry="88" fill="#df9654"/>
+  <polygon points="232,212 366,212 512,646 658,212 792,212 584,812 440,812" fill="#282624"/>
+</svg>

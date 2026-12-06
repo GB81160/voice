@@ -1,0 +1,574 @@
+{
+  "schema": 2,
+  "transcribeCpp": "0.4.0",
+  "methodology": {
+    "dictationSeconds": 30,
+    "freeWaitSeconds": 3,
+    "waitWeight": 0.5,
+    "overallMaxWaitSeconds": 5,
+    "maxLanguageErrorPercent": 20,
+    "noteMinErrorPercent": 15,
+    "experimentalMaxErrorPercent": 30,
+    "fastCpuMaxWaitSeconds": 4,
+    "accurateMaxWaitSeconds": 10
+  },
+  "benchmarks": {
+    "quant": "Q8_0",
+    "accuracy": {
+      "dataset": "fleurs",
+      "split": "test"
+    },
+    "speed": {
+      "accelerated": {
+        "machine": "ryzen-4750u",
+        "backend": "vulkan"
+      },
+      "cpu": {
+        "machine": "ryzen-4750u",
+        "backend": "cpu"
+      }
+    }
+  },
+  "models": [
+    {
+      "id": "cohere-transcribe-03-2026",
+      "name": "Cohere Transcribe",
+      "description": "Consistently strong in many languages, best for Greek and Polish",
+      "repository": "handy-computer/cohere-transcribe-03-2026-gguf",
+      "revision": "dfa4adebb64f3076b7b6b90b721275cc069cb421",
+      "previousRevisions": [],
+      "license": "apache-2.0",
+      "family": "cohere_asr",
+      "parameters": "2.0B",
+      "languages": [
+        "en",
+        "fr",
+        "de",
+        "es",
+        "it",
+        "pt",
+        "nl",
+        "pl",
+        "el",
+        "ar",
+        "ja",
+        "zh",
+        "vi",
+        "ko"
+      ],
+      "capabilities": {
+        "streaming": false,
+        "translate": false,
+        "languageDetection": false,
+        "timestamps": false
+      },
+      "quant": "Q8_0",
+      "role": "asr",
+      "curated": true,
+      "minEngine": "0.2.4",
+      "files": {
+        "BF16": {
+          "filename": "cohere-transcribe-03-2026-BF16.gguf",
+          "size": 4105263104,
+          "sha256": "72e7625abc358da7b1a27348b18269b4a026eceb792e6ade53c6bb2280d0f3a7"
+        },
+        "F16": {
+          "filename": "cohere-transcribe-03-2026-F16.gguf",
+          "size": 4106644992,
+          "sha256": "65ea095ba78ed938a613cc950da0599b29e16bb5a22a968d7b1fd99d71f13784"
+        },
+        "Q8_0": {
+          "filename": "cohere-transcribe-03-2026-Q8_0.gguf",
+          "size": 2410655232,
+          "sha256": "931916663432fd895423a4291a8400221802b288967ca2d435fc5e3141c9e71e"
+        },
+        "Q6_K": {
+          "filename": "cohere-transcribe-03-2026-Q6_K.gguf",
+          "size": 1972524544,
+          "sha256": "094fb65b9d82d4a52db1d944152e4d7b6629f356bb3beaffdd0891eb527f24f3"
+        },
+        "Q5_K_M": {
+          "filename": "cohere-transcribe-03-2026-Q5_K_M.gguf",
+          "size": 1770270208,
+          "sha256": "14d02f1ad6dd77b3a60f82639879012c3adb4fe25c50a5a47a2c4c661daf1558"
+        },
+        "Q4_K_M": {
+          "filename": "cohere-transcribe-03-2026-Q4_K_M.gguf",
+          "size": 1558162944,
+          "sha256": "0ea56826d8bd5d74b7143a4a04e022dc1bb75452cfae49d98b6acb0c1d16a1fb"
+        }
+      }
+    },
+    {
+      "id": "parakeet-tdt-0.6b-v3",
+      "name": "Parakeet TDT 0.6B v3",
+      "description": "Fast and accurate, great overall multilingual pick",
+      "repository": "handy-computer/parakeet-tdt-0.6b-v3-gguf",
+      "revision": "85ac09ea12fc4b1112fa76810059364bc6adc9de",
+      "previousRevisions": [],
+      "license": "cc-by-4.0",
+      "family": "parakeet",
+      "parameters": "627M",
+      "languages": [
+        "bg",
+        "hr",
+        "cs",
+        "da",
+        "nl",
+        "en",
+        "et",
+        "fi",
+        "fr",
+        "de",
+        "el",
+        "hu",
+        "it",
+        "lv",
+        "lt",
+        "mt",
+        "pl",
+        "pt",
+        "ro",
+        "ru",
+        "sk",
+        "sl",
+        "es",
+        "sv",
+        "uk"
+      ],
+      "capabilities": {
+        "streaming": false,
+        "translate": false,
+        "languageDetection": true,
+        "timestamps": true
+      },
+      "quant": "Q8_0",
+      "role": "asr",
+      "curated": true,
+      "minEngine": "0.2.4",
+      "files": {
+        "F32": {
+          "filename": "parakeet-tdt-0.6b-v3-F32.gguf",
+          "size": 2508435616,
+          "sha256": "bbd36acd8c6fbb817e658e3acc9f75002cb6a74932c687e74fefccfcc7b9f47e"
+        },
+        "F16": {
+          "filename": "parakeet-tdt-0.6b-v3-F16.gguf",
+          "size": 1255869856,
+          "sha256": "d9ec7e2c39da7b4fec3e01e71e82c7f7bbe97741e08c0c054091bf3d520a41d3"
+        },
+        "Q8_0": {
+          "filename": "parakeet-tdt-0.6b-v3-Q8_0.gguf",
+          "size": 739508576,
+          "sha256": "5859f77944efcd8eafa23a6350731960b2b55b2203df51f319665c807d802cc7"
+        },
+        "Q6_K": {
+          "filename": "parakeet-tdt-0.6b-v3-Q6_K.gguf",
+          "size": 610342240,
+          "sha256": "ab1bbcbe3e1c4c2ec12ca1df1aeafd22e9043ce7262e4b5f5c5d7d76418a9ae8"
+        },
+        "Q5_K_M": {
+          "filename": "parakeet-tdt-0.6b-v3-Q5_K_M.gguf",
+          "size": 548946272,
+          "sha256": "cc722e76adc1a629fc0b2535de879d99b8160d07ad4c0215e2ca7d7ea0ae4b8f"
+        },
+        "Q4_K_M": {
+          "filename": "parakeet-tdt-0.6b-v3-Q4_K_M.gguf",
+          "size": 485425504,
+          "sha256": "b68557be1e3c40207fd7c4bd9d63f1d3316b963f15325bfb0cc16a8bb0ffd181"
+        }
+      }
+    },
+    {
+      "id": "canary-1b-v2",
+      "name": "Canary 1B v2",
+      "description": "Most accurate small model for European languages",
+      "repository": "handy-computer/canary-1b-v2-gguf",
+      "revision": "58d13c2c0102229aad45f7e19a77ddc42b41dd9a",
+      "previousRevisions": [],
+      "license": "cc-by-4.0",
+      "family": "canary",
+      "parameters": "980M",
+      "languages": [
+        "bg",
+        "hr",
+        "cs",
+        "da",
+        "nl",
+        "en",
+        "et",
+        "fi",
+        "fr",
+        "de",
+        "el",
+        "hu",
+        "it",
+        "lv",
+        "lt",
+        "mt",
+        "pl",
+        "pt",
+        "ro",
+        "sk",
+        "sl",
+        "es",
+        "sv",
+        "ru",
+        "uk"
+      ],
+      "capabilities": {
+        "streaming": false,
+        "translate": true,
+        "languageDetection": false,
+        "timestamps": false
+      },
+      "quant": "Q8_0",
+      "role": "asr",
+      "curated": true,
+      "minEngine": "0.2.4",
+      "files": {
+        "F32": {
+          "filename": "canary-1b-v2-F32.gguf",
+          "size": 3920657120,
+          "sha256": "b0b48b62b2c68f2779c49481de102715c5eaadbe084bca7fdddc7912f9c20e8b"
+        },
+        "F16": {
+          "filename": "canary-1b-v2-F16.gguf",
+          "size": 1966111456,
+          "sha256": "eadda53cd1652d65cd12ff7ac4b7dc64cba1ce9837aae0c86e4222e8db89e320"
+        },
+        "Q8_0": {
+          "filename": "canary-1b-v2-Q8_0.gguf",
+          "size": 1144290016,
+          "sha256": "224f83d1bc487b3303b495a7d6874912fdece93de19d1a04b550829c30a5d289"
+        },
+        "Q6_K": {
+          "filename": "canary-1b-v2-Q6_K.gguf",
+          "size": 931986144,
+          "sha256": "6567c2d601fccacf9809fc230edefde05728340f65860bbe91cfd72d0a5eea9d"
+        },
+        "Q5_K_M": {
+          "filename": "canary-1b-v2-Q5_K_M.gguf",
+          "size": 836664032,
+          "sha256": "9c3a893c93795438baf9b4b1c853c39b60316c3a0d259a3ba6e284712f5ddb71"
+        },
+        "Q4_K_M": {
+          "filename": "canary-1b-v2-Q4_K_M.gguf",
+          "size": 735476448,
+          "sha256": "49e0a67e219bec95a254c2348460b6350e75a7ac6f93a131e48244b4c7cb53b9"
+        }
+      }
+    },
+    {
+      "id": "silero-vad-v6.2",
+      "name": "Silero VAD v6.2",
+      "description": "",
+      "repository": "handy-computer/silero-vad-v6.2-gguf",
+      "revision": "97bbd75179f535e4708bccdf61e9278b8b60dfc7",
+      "previousRevisions": [],
+      "license": "mit",
+      "family": "silero_vad",
+      "parameters": "0M",
+      "languages": [],
+      "capabilities": {
+        "streaming": true,
+        "translate": false,
+        "languageDetection": false,
+        "timestamps": false
+      },
+      "quant": "F32",
+      "role": "vad",
+      "curated": false,
+      "minEngine": "0.4.0",
+      "files": {
+        "F32": {
+          "filename": "silero-vad-v6.2-F32.gguf",
+          "size": 1241056,
+          "sha256": "0d871a800c420fdd5d1b17a3aea4296d1c39608f0ff4a9295eb76457eb1c88e6"
+        }
+      }
+    }
+  ],
+  "results": {
+    "cohere-transcribe-03-2026": {
+      "accuracy": {
+        "ar": {
+          "error": 13.6,
+          "ciLower": 12.12
+        },
+        "de": {
+          "error": 5.06,
+          "ciLower": 4.53
+        },
+        "el": {
+          "error": 8.96,
+          "ciLower": 8.23
+        },
+        "en": {
+          "error": 5.08,
+          "ciLower": 4.56
+        },
+        "es": {
+          "error": 3.97,
+          "ciLower": 3.56
+        },
+        "fr": {
+          "error": 5.23,
+          "ciLower": 4.72
+        },
+        "it": {
+          "error": 3.24,
+          "ciLower": 2.86
+        },
+        "ja": {
+          "error": 5.13,
+          "ciLower": 4.48
+        },
+        "ko": {
+          "error": 6.57,
+          "ciLower": 5.5
+        },
+        "nl": {
+          "error": 7.16,
+          "ciLower": 6.15
+        },
+        "pl": {
+          "error": 6.15,
+          "ciLower": 5.51
+        },
+        "pt": {
+          "error": 5.18,
+          "ciLower": 4.71
+        },
+        "vi": {
+          "error": 7.39,
+          "ciLower": 6.8
+        },
+        "zh": {
+          "error": 11.18,
+          "ciLower": 10.19
+        }
+      },
+      "performance": {
+        "accelerated": 8.095,
+        "cpu": 4.31
+      }
+    },
+    "parakeet-tdt-0.6b-v3": {
+      "accuracy": {
+        "bg": {
+          "error": 12.81,
+          "ciLower": 12.01
+        },
+        "cs": {
+          "error": 12.31,
+          "ciLower": 11.42
+        },
+        "da": {
+          "error": 18.64,
+          "ciLower": 17.84
+        },
+        "de": {
+          "error": 5.24,
+          "ciLower": 4.83
+        },
+        "el": {
+          "error": 35.33,
+          "ciLower": 34.07
+        },
+        "en": {
+          "error": 4.83,
+          "ciLower": 4.39
+        },
+        "es": {
+          "error": 3.65,
+          "ciLower": 3.32
+        },
+        "et": {
+          "error": 17.96,
+          "ciLower": 17.06
+        },
+        "fi": {
+          "error": 13.3,
+          "ciLower": 12.48
+        },
+        "fr": {
+          "error": 5.3,
+          "ciLower": 4.77
+        },
+        "hr": {
+          "error": 12.59,
+          "ciLower": 11.85
+        },
+        "hu": {
+          "error": 16.06,
+          "ciLower": 15.24
+        },
+        "it": {
+          "error": 3.02,
+          "ciLower": 2.72
+        },
+        "lt": {
+          "error": 22.2,
+          "ciLower": 21.36
+        },
+        "lv": {
+          "error": 23.77,
+          "ciLower": 22.87
+        },
+        "mt": {
+          "error": 20.63,
+          "ciLower": 19.86
+        },
+        "nl": {
+          "error": 7.66,
+          "ciLower": 6.83
+        },
+        "pl": {
+          "error": 7.37,
+          "ciLower": 6.75
+        },
+        "pt": {
+          "error": 4.96,
+          "ciLower": 4.49
+        },
+        "ro": {
+          "error": 12.62,
+          "ciLower": 11.95
+        },
+        "ru": {
+          "error": 6.54,
+          "ciLower": 6.08
+        },
+        "sk": {
+          "error": 10.19,
+          "ciLower": 9.43
+        },
+        "sl": {
+          "error": 24.3,
+          "ciLower": 23.22
+        },
+        "sv": {
+          "error": 15.25,
+          "ciLower": 14.38
+        },
+        "uk": {
+          "error": 6.84,
+          "ciLower": 6.25
+        }
+      },
+      "performance": {
+        "accelerated": 25.065,
+        "cpu": 13.655
+      }
+    },
+    "canary-1b-v2": {
+      "accuracy": {
+        "bg": {
+          "error": 9.22,
+          "ciLower": 8.43
+        },
+        "cs": {
+          "error": 8.56,
+          "ciLower": 7.91
+        },
+        "da": {
+          "error": 11.34,
+          "ciLower": 10.73
+        },
+        "de": {
+          "error": 4.46,
+          "ciLower": 4.05
+        },
+        "el": {
+          "error": 26.02,
+          "ciLower": 25.01
+        },
+        "en": {
+          "error": 4.47,
+          "ciLower": 4.03
+        },
+        "es": {
+          "error": 3.1,
+          "ciLower": 2.78
+        },
+        "et": {
+          "error": 12.72,
+          "ciLower": 12.04
+        },
+        "fi": {
+          "error": 8.86,
+          "ciLower": 8.21
+        },
+        "fr": {
+          "error": 5.09,
+          "ciLower": 4.61
+        },
+        "hr": {
+          "error": 8.4,
+          "ciLower": 7.81
+        },
+        "hu": {
+          "error": 13.06,
+          "ciLower": 12.39
+        },
+        "it": {
+          "error": 3.1,
+          "ciLower": 2.77
+        },
+        "lt": {
+          "error": 13.45,
+          "ciLower": 12.74
+        },
+        "lv": {
+          "error": 10.41,
+          "ciLower": 9.79
+        },
+        "mt": {
+          "error": 19.75,
+          "ciLower": 17.99
+        },
+        "nl": {
+          "error": 6.28,
+          "ciLower": 5.63
+        },
+        "pl": {
+          "error": 6.88,
+          "ciLower": 6.32
+        },
+        "pt": {
+          "error": 4.5,
+          "ciLower": 4.04
+        },
+        "ro": {
+          "error": 6.87,
+          "ciLower": 6.35
+        },
+        "ru": {
+          "error": 7.83,
+          "ciLower": 7.24
+        },
+        "sk": {
+          "error": 6.84,
+          "ciLower": 6.14
+        },
+        "sl": {
+          "error": 12.76,
+          "ciLower": 11.35
+        },
+        "sv": {
+          "error": 9.74,
+          "ciLower": 9.06
+        },
+        "uk": {
+          "error": 10.58,
+          "ciLower": 9.87
+        }
+      },
+      "performance": {
+        "accelerated": 14.13,
+        "cpu": 8.325
+      }
+    }
+  }
+}

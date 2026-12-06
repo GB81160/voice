@@ -1,0 +1,202 @@
+[package]
+name = "voice"
+version = "0.1.0"
+description = "Voice"
+authors = ["Contributeurs de Voice"]
+edition = "2021"
+license = "MIT"
+default-run = "voice"
+
+[profile.dev]
+incremental = true # Compile le binaire par petites étapes.
+
+# Autres clés et leurs définitions : https://doc.rust-lang.org/cargo/reference/manifest.html
+
+[lib]
+# Le suffixe `_lib` peut sembler redondant, mais il est nécessaire pour que le
+# nom de la lib soit unique et n'entre pas en conflit avec celui du binaire.
+# Le problème ne semble se poser que sous Windows, voir https://github.com/rust-lang/cargo/issues/8519
+name = "voice_app_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+serde_json = "1"
+serde = { version = "1", features = ["derive"] }
+
+[dependencies]
+once_cell = "1"
+# Langues préférées du système (repli sous Windows). Déjà présent via
+# tauri-plugin-os.
+sys-locale = "0.3"
+tauri = { version = "2.11.5", features = [
+  "protocol-asset",
+  "tray-icon",
+  'image-png',
+] }
+tauri-plugin-log = "2.7.1"
+tauri-plugin-opener = "2.5.2"
+tauri-plugin-store = "2.4.1"
+tauri-plugin-os = "2.3.2"
+tauri-plugin-clipboard-manager = "2.3.2"
+tauri-plugin-process = "2.3.1"
+rusqlite_migration = "2.3"
+tauri-plugin-fs = "2.4.4"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+anyhow = "1.0.95"
+hound = "3.5.1"
+log = "0.4.25"
+env_filter = "0.1.0"
+tokio = { version = "1.43.0", features = ["process"] }
+earshot = "1.2.2"
+enigo = "0.6.1"
+# Sons de retour. Sans `recording` : la capture micro passe par voice-recorder.
+rodio = { version = "0.23.0", default-features = false, features = ["playback", "wav", "flac", "mp3", "vorbis"] }
+# Décode les fichiers à transcrire. Même version que rodio, plus la prise en
+# charge du M4A/MP4 (AAC, ALAC) et de l'AIFF que rodio laisse de côté.
+symphonia = { version = "0.5.5", features = ["aac", "alac", "isomp4", "mp3", "aiff"] }
+# Opus (la plupart des notes vocales .ogg/.opus/.webm), que symphonia ne sait
+# pas décoder. Compile libopus depuis les sources avec cmake. 0.2 est la
+# dernière version pour symphonia 0.5 ; 0.2.3 et antérieures perdent les
+# paquets stéréo de 120 ms (tampon trop petit).
+symphonia-adapter-libopus = "0.2.9"
+# Rééchantillonne un fichier décodé à 16 kHz ; même version que voice-recorder.
+rubato = "5"
+# Voice (réunions) : encodeur FLAC en Rust pur, utilisé trame par trame pour que
+# l'audio d'une réunion soit écrit au fil de l'enregistrement (voice::meeting::flac).
+flacenc = { version = "0.5.1", default-features = false }
+# Capture micro (copie interne, vendor/voice-recorder).
+voice-recorder = { path = "vendor/voice-recorder" }
+reqwest = { version = "0.12", features = ["json", "stream", "gzip", "brotli", "deflate"] }
+futures-util = "0.3"
+rustfft = "6.4.0"
+strsim = "0.11.0"
+natural = "0.5.0"
+regex = "1"
+# Identification de la langue à partir du texte (repli pour la suppression des
+# mots de remplissage) ; isolang fait le lien entre les codes ISO 639-1 des
+# métadonnées des modèles et les codes 639-3 de whatlang.
+whatlang = "0.16"
+isolang = "2"
+chrono = "0.4"
+rusqlite = { version = "0.37", features = ["bundled"] }
+sha2 = "0.10"
+libc = "0.2"
+# Tous les modèles passent par transcribe-cpp (GGUF/ggml, backends natifs).
+# Les features de backend propres à chaque plateforme sont ajoutées dans les
+# tables de cible (Cargo unifie les features, donc `serde` ici s'applique à
+# toutes les plateformes).
+transcribe-cpp = { version = "0.5.0", default-features = false, features = [
+  "serde",
+] }
+# Raccourcis globaux par hook clavier (copie interne, vendor/voice-keys).
+voice-keys = { path = "vendor/voice-keys" }
+# Voice : erreurs typées dans les modules de Voice, et événements tracing
+# transmis au logger `log` existant par la feature `log`.
+thiserror = "2"
+tracing = { version = "0.1", features = ["log"] }
+ferrous-opencc = "0.2.3"
+clap = { version = "4", features = ["derive"] }
+specta = "=2.0.0-rc.22"
+specta-typescript = "0.0.9"
+tauri-specta = { version = "=2.0.0-rc.21", features = ["derive", "typescript"] }
+tauri-plugin-dialog = "2.6"
+hf-hub = { git = "https://github.com/cjpais/hf-hub", branch = "cancellable-downloads", features = [
+  "tokio",
+] }
+tauri-plugin-autostart = "2.5.1"
+tauri-plugin-global-shortcut = "2.3.1"
+tauri-plugin-single-instance = "2.3.2"
+# Pas de tauri-plugin-updater : aucun appel réseau à l'exécution.
+
+[target.'cfg(windows)'.dependencies]
+# Restaure le presse-papiers après une copie simulée sans l'ajouter à
+# l'historique du presse-papiers (déjà dans l'arbre via le plugin clipboard).
+arboard = { version = "3.6.1", default-features = false }
+# Sert à atteindre ICoreWebView2Settings3 par le contrôleur de la webview
+# (désactivation des raccourcis du navigateur dans la fenêtre principale). Doit
+# correspondre à la version liée par wry pour que les types COM soient identiques.
+webview2-com = "0.38"
+windows = { version = "0.61.3", features = [
+  "ApplicationModel_DataTransfer",
+  "Foundation",
+  "System_UserProfile",
+  "Win32_Media_Audio_Endpoints",
+  "Win32_Security",
+  "Win32_System_Com",
+  "Win32_System_Com_StructuredStorage",
+  "Win32_System_DataExchange",
+  "Win32_System_JobObjects",
+  "Win32_System_LibraryLoader",
+  "Win32_System_Ole",
+  "Win32_System_Memory",
+  "Win32_System_Threading",
+  "Win32_System_Variant",
+  "Win32_Foundation",
+  "Win32_Graphics_Gdi",
+  "Win32_UI_Accessibility",
+  "Win32_UI_Input_KeyboardAndMouse",
+  "Win32_UI_WindowsAndMessaging",
+] }
+winreg = "0.55"
+
+# Backend Whisper par architecture Windows. x86_64 livre le backend GPU Vulkan
+# et garde l'approche dynamic-backends (modules CPU chargeables par ISA +
+# Vulkan), où le choix de l'ISA à l'exécution (GGML_CPU_ALL_VARIANTS) justifie
+# les DLL supplémentaires livrées.
+#
+# Windows sur ARM est uniquement CPU : ses pilotes Vulkan Adreno manquent de
+# maturité, et le générateur de shaders de ggml-vulkan (vulkan-shaders-gen) ne
+# compile pas avec la chaîne clang-cl/lld qu'exige le backend CPU ARM de ggml.
+# dynamic-backends n'apporte rien sur ARM : ALL_VARIANTS est une notion x86, donc
+# un build DL y serait juste un module CPU portable unique livré en DLL. ARM lie
+# donc transcribe-cpp STATIQUEMENT (aucune feature = CPU seul en statique) :
+# l'unique backend CPU est compilé dans voice.exe et on ne livre aucune DLL.
+# Pour un build ARM portable, compiler avec -DGGML_NATIVE=OFF afin de viser une
+# base ARM générique et non le processeur de la machine de build.
+[target.'cfg(all(windows, target_arch = "x86_64"))'.dependencies]
+transcribe-cpp = { version = "0.5.0", default-features = false, features = [
+  "dynamic-backends",
+  "vulkan",
+] }
+
+[target.'cfg(all(windows, target_arch = "aarch64"))'.dependencies]
+transcribe-cpp = { version = "0.5.0", default-features = false }
+# La détection du CPU ARM à l'exécution de libopus (celt/arm/armcpu.c) voit le
+# _MSC_VER de clang-cl et appelle le __emit de MSVC, absent de clang ; supposer
+# NEON à la place déclenche un bug CMake de libopus (celt_inner_prod_neon non
+# déclaré). On compile en C simple : décoder des fichiers Opus coûte peu.
+opusic-sys = { version = "0.7", features = ["no-simd"] }
+
+# Patch de tao : la révision épinglée (branche cjpais/tao) part de 07f3742b et
+# reprend le correctif tao #1274 (DefSubclassProc remplacé par DefWindowProcW).
+# Sans lui, depuis tao #1231 (fin du sous-classement des fenêtres), la fenêtre
+# cible des événements répond FALSE à WM_QUERYENDSESSION et bloque l'arrêt de
+# Windows (ticket amont #1710). À repointer sur tao officiel dès que #1274 y
+# est intégré.
+#
+# tao-macros est patché sur la même révision, bien qu'aucune dépendance directe
+# ne l'exige : wry tire tao-macros 0.1.3 de crates.io, et sans ce patch le
+# lockfile porterait deux entrées tao-macros 0.1.3 (registre et git).
+[patch.crates-io]
+tao = { git = "https://github.com/cjpais/tao", rev = "c3bee28c1d446d95f08c95c3b6f8d4bde052b876" }
+tao-macros = { git = "https://github.com/cjpais/tao", rev = "c3bee28c1d446d95f08c95c3b6f8d4bde052b876" }
+
+[features]
+# Recette uniquement : `--recette-wav=<fichier>` remplace le micro par une phrase
+# de test (voice::recette). Jamais activée dans le build livré.
+recette = []
+
+[dev-dependencies]
+tempfile = "3"
+# Features tokio réservées aux tests, pour les serveurs de socket locaux qui
+# exercent le téléchargeur HTTP avec reprise ; les builds normaux gardent le jeu
+# de features plus léger.
+tokio = { version = "1.43.0", features = ["macros", "net", "io-util", "sync", "time", "rt-multi-thread"] }
+
+[profile.release]
+lto = true
+codegen-units = 1
+strip = true
+panic = "unwind"

@@ -1,0 +1,21 @@
+# Dépendances
+node_modules
+bun.lock
+package-lock.json
+
+# Sorties de build
+dist
+target
+*.bundle.*
+
+# Tauri
+src-tauri/target
+
+
+# Fichiers générés
+src/bindings.ts
+src-tauri/src/catalog/catalog.json
+
+# Divers
+.DS_Store
+*.log

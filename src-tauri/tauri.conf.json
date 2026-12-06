@@ -1,0 +1,77 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "Voice",
+  "version": "0.1.0",
+  "identifier": "app.voice.dictee",
+  "build": {
+    "beforeDevCommand": "bun run dev",
+    "devUrl": "http://localhost:1420",
+    "beforeBuildCommand": "bun run build",
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "windows": [],
+    "security": {
+      "csp": null,
+      "assetProtocol": {
+        "enable": true,
+        "scope": {
+          "allow": [],
+          "requireLiteralLeadingDot": false
+        }
+      }
+    }
+  },
+  "bundle": {
+    "active": true,
+    "createUpdaterArtifacts": false,
+    "targets": [
+      "nsis"
+    ],
+    "resources": {
+      "resources/": "resources/",
+      "../.cache/llama/b12951/llama-server.exe": "llama/llama-server.exe",
+      "../.cache/llama/b12951/llama-server-impl.dll": "llama/llama-server-impl.dll",
+      "../.cache/llama/b12951/llama-common.dll": "llama/llama-common.dll",
+      "../.cache/llama/b12951/llama.dll": "llama/llama.dll",
+      "../.cache/llama/b12951/mtmd.dll": "llama/mtmd.dll",
+      "../.cache/llama/b12951/ggml.dll": "llama/ggml.dll",
+      "../.cache/llama/b12951/ggml-base.dll": "llama/ggml-base.dll",
+      "../.cache/llama/b12951/ggml-vulkan.dll": "llama/ggml-vulkan.dll",
+      "../.cache/llama/b12951/ggml-cpu-*.dll": "llama/",
+      "../.cache/llama/b12951/libomp.dll": "llama/libomp.dll",
+      "../.cache/llama/b12951/LICENSE-LLVM-OpenMP": "llama/LICENSE-LLVM-OpenMP",
+      "../docs/licences/llama.cpp-MIT.txt": "llama/LICENSE-llama.cpp",
+      "../.cache/llama/b12951/msvcp140.dll": "llama/msvcp140.dll",
+      "../.cache/llama/b12951/vcruntime140.dll": "llama/vcruntime140.dll",
+      "../.cache/llama/b12951/vcruntime140_1.dll": "llama/vcruntime140_1.dll"
+    },
+    "license": "MIT",
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.ico"
+    ],
+    "windows": {
+      "webviewInstallMode": {
+        "type": "downloadBootstrapper",
+        "silent": true
+      },
+      "nsis": {
+        "installMode": "currentUser",
+        "languages": [
+          "French"
+        ],
+        "displayLanguageSelector": false,
+        "installerIcon": "icons/icon.ico",
+        "compression": "lzma"
+      }
+    },
+    "publisher": "Voice",
+    "shortDescription": "Dictée vocale 100 % locale pour Windows",
+    "longDescription": "Voice transcrit ta voix en texte, sans rien envoyer sur Internet : dictée dans n'importe quelle application, réécriture par un modèle local, réunions enregistrées et résumées.",
+    "copyright": "Voice, licence MIT",
+    "category": "Productivity"
+  }
+}

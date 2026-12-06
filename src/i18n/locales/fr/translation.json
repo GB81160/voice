@@ -1,0 +1,1091 @@
+{
+  "brand": {
+    "name": "Voice"
+  },
+  "common": {
+    "loading": "Chargement…",
+    "cancel": "Annuler",
+    "close": "Fermer",
+    "save": "Enregistrer",
+    "retry": "Réessayer",
+    "retryHint": "Vérifie que Voice tourne bien, puis réessaie.",
+    "copy": "Copier",
+    "copied": "Copié",
+    "copyFailed": "Impossible de copier le texte.",
+    "percent": "{{value}} %",
+    "unavailableTitle": "Pas encore disponible",
+    "unavailableBody": "Cette partie de Voice arrive dans une prochaine version."
+  },
+  "nav": {
+    "label": "Navigation principale",
+    "home": "Accueil",
+    "history": "Historique",
+    "dictionary": "Dictionnaire",
+    "snippets": "Extraits",
+    "style": "Style",
+    "notes": "Notes",
+    "meetings": "Réunions",
+    "models": "Modèles",
+    "settings": "Réglages",
+    "help": "Aide"
+  },
+  "help": {
+    "label": "Aide",
+    "items": {
+      "shortcuts": "Raccourcis clavier",
+      "microphone": "Tester mon micro",
+      "replay": "Revoir la prise en main",
+      "about": "À propos de Voice"
+    },
+    "shortcuts": {
+      "title": "Raccourcis clavier",
+      "dictate": "Dicter",
+      "cancel": "Annuler la dictée",
+      "change": "Tu peux les changer dans Réglages, onglet Général."
+    }
+  },
+  "shortcut": {
+    "how": {
+      "toggle": "Appuie sur <keys/> pour dicter, encore une fois pour arrêter.",
+      "hold": "Maintiens <keys/> pendant que tu parles, relâche pour arrêter.",
+      "both": "Maintiens <keys/> pendant que tu parles, ou appuie une fois pour dicter sans tenir. <cancel/> annule."
+    },
+    "pressKeys": "Appuie sur les touches…",
+    "change": "Changer",
+    "changeNamed": "Changer le raccourci {{name}}, actuellement {{keys}}",
+    "resetNamed": "Rétablir le raccourci {{name}} par défaut",
+    "errors": {
+      "set": "Impossible d'enregistrer ce raccourci : {{error}}"
+    }
+  },
+  "home": {
+    "greeting": {
+      "morning": "Bonjour",
+      "evening": "Bonsoir"
+    },
+    "setup": {
+      "title": "Termine la configuration",
+      "body": "Voice a besoin d'un modèle de reconnaissance vocale pour écrire ce que tu dis.",
+      "action": "Choisir un modèle"
+    },
+    "stats": {
+      "title": "Tes chiffres",
+      "streak_one": "jour d'affilée",
+      "streak_other": "jours d'affilée",
+      "words_one": "mot dicté",
+      "words_other": "mots dictés",
+      "speed": "mots par minute",
+      "saved": "gagnées sur le clavier",
+      "none": "—",
+      "units": {
+        "min": "min",
+        "h": "h"
+      }
+    },
+    "recent": {
+      "title": "Dernières dictées",
+      "all": "Tout l'historique"
+    },
+    "empty": {
+      "title": "Aucune dictée pour l'instant",
+      "body": "Place ton curseur dans n'importe quel champ de texte, appuie sur ton raccourci et parle. Ta première dictée s'affichera ici.",
+      "action": "Essayer la dictée"
+    },
+    "try": {
+      "title": "Zone d'essai",
+      "placeholder": "Clique ici, puis dicte une phrase."
+    }
+  },
+  "history": {
+    "title": "Historique",
+    "lead": "Tes dictées des 30 derniers jours. Rien ne quitte ton ordinateur.",
+    "loadFailed": "Impossible de charger l'historique.",
+    "emptyEntry": "Dictée vide",
+    "count_one": "{{count}} dictée",
+    "count_other": "{{count}} dictées",
+    "days": {
+      "today": "Aujourd'hui",
+      "yesterday": "Hier"
+    },
+    "raw": {
+      "title": "Version brute",
+      "show": "Voir la version brute",
+      "hide": "Masquer la version brute",
+      "copy": "Copier la version brute"
+    },
+    "actions": {
+      "label": "Actions sur la dictée",
+      "more": "Plus d'actions",
+      "delete": "Supprimer"
+    },
+    "deleteOne": {
+      "title": "Supprimer cette dictée ?",
+      "body": "Elle ne pourra pas être récupérée.",
+      "confirm": "Supprimer",
+      "failed": "Impossible de supprimer cette dictée."
+    },
+    "search": {
+      "label": "Rechercher dans tes dictées",
+      "placeholder": "Rechercher dans tes dictées",
+      "noMatchTitle": "Aucun résultat",
+      "noMatch": "Aucune dictée ne contient « {{query}} »."
+    },
+    "empty": {
+      "title": "Ton historique est vide",
+      "body": "Chaque dictée s'ajoute ici, avec sa version brute, pendant 30 jours."
+    },
+    "more": "Afficher plus de dictées",
+    "retention": "Les dictées sont effacées automatiquement après 30 jours.",
+    "clear": {
+      "button": "Tout effacer",
+      "title": "Effacer tout l'historique ?",
+      "body": "Toutes tes dictées seront supprimées. Tu ne pourras pas revenir en arrière.",
+      "confirm": "Tout effacer",
+      "failed": "L'historique n'a pas pu être entièrement effacé."
+    }
+  },
+  "list": {
+    "sort": {
+      "label": "Trier",
+      "alpha": "Ordre alphabétique",
+      "newest": "Plus récents d'abord",
+      "oldest": "Plus anciens d'abord",
+      "starred": "Favoris d'abord"
+    },
+    "selection": {
+      "label": "Sélection",
+      "count_one": "{{count}} sélectionné",
+      "count_other": "{{count}} sélectionnés",
+      "clear": "Tout désélectionner",
+      "delete_one": "Supprimer {{count}} élément",
+      "delete_other": "Supprimer {{count}} éléments"
+    },
+    "select": "Sélectionner « {{name}} »",
+    "more": "Plus d'actions",
+    "csv": {
+      "filter": "Fichier CSV",
+      "import": "Importer",
+      "export": "Exporter en CSV",
+      "importFailed": "Impossible d'importer ce fichier. Vérifie qu'il s'agit bien d'un CSV séparé par des points-virgules.",
+      "exportFailed": "Impossible d'exporter le fichier.",
+      "skipped_one": "{{count}} ligne du fichier n'a pas été reprise",
+      "skipped_other": "{{count}} lignes du fichier n'ont pas été reprises",
+      "report": "Ajoutées : {{added}}. Mises à jour : {{updated}}. Vérifie le format des lignes ignorées."
+    },
+    "noMatchTitle": "Aucun résultat",
+    "noMatch": "Rien ne correspond à « {{query}} »."
+  },
+  "dictionary": {
+    "title": "Dictionnaire",
+    "lead": "Apprends à Voice tes noms propres, ton jargon et les mots qu'il écrit de travers.",
+    "add": "Ajouter",
+    "listLabel": "Mots du dictionnaire",
+    "count_one": "{{count}} mot",
+    "count_other": "{{count}} mots",
+    "exportName": "dictionnaire-voice.csv",
+    "search": {
+      "label": "Rechercher dans le dictionnaire",
+      "placeholder": "Rechercher un mot"
+    },
+    "empty": {
+      "title": "Ton dictionnaire est vide",
+      "body": "Ajoute les noms, marques et termes techniques que Voice doit écrire correctement. Tu peux aussi importer une liste."
+    },
+    "chip": {
+      "correction": "correction",
+      "learned": "Voice a appris ce mot",
+      "star": "Mettre « {{name}} » en favori",
+      "unstar": "Retirer « {{name}} » des favoris",
+      "edit": "Modifier « {{name}} »",
+      "delete": "Supprimer « {{name}} »"
+    },
+    "dialog": {
+      "addTitle": "Ajouter au dictionnaire",
+      "editTitle": "Modifier le mot",
+      "lead": "Voice écrira ce mot exactement comme tu le tapes ici.",
+      "word": "Mot ou expression",
+      "correct": "Forme correcte",
+      "wordPlaceholder": "Par exemple : WooCommerce",
+      "correction": "Corriger une faute",
+      "correctionHint": "Remplace une erreur que Voice fait souvent.",
+      "heard": "Ce que Voice écrit à tort",
+      "heardPlaceholder": "Par exemple : ka li doc",
+      "heardHint": "Voice remplacera cette forme par la forme correcte.",
+      "add": "Ajouter"
+    },
+    "errors": {
+      "load": "Impossible de charger le dictionnaire.",
+      "save": "Impossible d'enregistrer ce mot.",
+      "delete": "Impossible de supprimer ces mots.",
+      "wordEmpty": "Écris le mot à ajouter.",
+      "heardEmpty": "Écris la forme que Voice se trompe à écrire.",
+      "same": "Les deux formes sont identiques.",
+      "duplicate": "Ce mot est déjà dans ton dictionnaire."
+    },
+    "delete": {
+      "title_one": "Supprimer ce mot ?",
+      "title_other": "Supprimer ces {{count}} mots ?",
+      "body": "Voice ne les connaîtra plus. Tu pourras toujours les ajouter de nouveau.",
+      "confirm_one": "Supprimer",
+      "confirm_other": "Supprimer {{count}} mots"
+    }
+  },
+  "snippets": {
+    "title": "Extraits",
+    "lead": "Dis quelques mots, Voice écrit le texte complet : adresse, signature, réponse type.",
+    "add": "Ajouter",
+    "listLabel": "Tes extraits",
+    "exportName": "extraits-voice.csv",
+    "search": {
+      "label": "Rechercher dans les extraits",
+      "placeholder": "Rechercher un extrait"
+    },
+    "empty": {
+      "title": "Aucun extrait pour l'instant",
+      "body": "Crée un extrait « mon adresse » et Voice écrira ton adresse complète chaque fois que tu le dis. Le texte est collé mot pour mot, même quand la mise en forme est active."
+    },
+    "suggestions": {
+      "title": "Pour commencer",
+      "signature": {
+        "trigger": "ma signature",
+        "expansion": "Bien à toi,\nPrénom Nom\nEntreprise"
+      },
+      "email": {
+        "trigger": "mon adresse mail",
+        "expansion": "prenom@exemple.fr"
+      },
+      "phone": {
+        "trigger": "mon numéro de téléphone",
+        "expansion": "06 00 00 00 00"
+      },
+      "calendar": {
+        "trigger": "le lien de mon agenda",
+        "expansion": "https://"
+      }
+    },
+    "preview": {
+      "title": "Aperçu",
+      "sentence": "… et voici {{trigger}}",
+      "say": "Tu dis : « {{sentence}} »",
+      "writes": "Voice écrit à la place du déclencheur :",
+      "result": "{{expansion}}"
+    },
+    "columns": {
+      "trigger": "Ce que tu dis",
+      "expansion": "Ce que Voice écrit"
+    },
+    "row": {
+      "becomes": "devient",
+      "edit": "Modifier l'extrait « {{name}} »",
+      "delete": "Supprimer l'extrait « {{name}} »"
+    },
+    "dialog": {
+      "addTitle": "Ajouter un extrait",
+      "editTitle": "Modifier l'extrait",
+      "lead": "Quand tu dis le déclencheur, Voice colle le texte à la place.",
+      "trigger": "Ce que tu dis",
+      "triggerPlaceholder": "Par exemple : ma signature",
+      "triggerHint": "Choisis deux ou trois mots que tu ne dis pas par hasard. Majuscules, accents et ponctuation ne comptent pas.",
+      "triggerRisky": "Un seul mot risque de se déclencher au milieu d'une phrase ordinaire : préfère deux ou trois mots, comme « ma signature ».",
+      "expansion": "Ce que Voice écrit",
+      "expansionPlaceholder": "Le texte complet, sur plusieurs lignes si besoin.",
+      "counter": "{{value}} / {{max}}",
+      "add": "Ajouter"
+    },
+    "errors": {
+      "load": "Impossible de charger les extraits.",
+      "save": "Impossible d'enregistrer cet extrait.",
+      "delete": "Impossible de supprimer ces extraits.",
+      "triggerEmpty": "Écris ce que tu diras pour déclencher l'extrait.",
+      "expansionEmpty": "Écris le texte que Voice doit coller.",
+      "tooLong": "Le texte dépasse 4 000 caractères.",
+      "duplicate": "Un extrait utilise déjà ce déclencheur."
+    },
+    "delete": {
+      "title_one": "Supprimer cet extrait ?",
+      "title_other": "Supprimer ces {{count}} extraits ?",
+      "body": "Ils ne pourront pas être récupérés.",
+      "confirm_one": "Supprimer",
+      "confirm_other": "Supprimer {{count}} extraits"
+    }
+  },
+  "style": {
+    "title": "Style",
+    "lead": "Choisis le ton de tes dictées selon l'application où tu écris.",
+    "chosen": "Choisi",
+    "tabsLabel": "Familles d'applications",
+    "tabs": {
+      "email": "E-mail",
+      "chat": "Messagerie",
+      "documents": "Documents",
+      "code": "Code",
+      "other": "Autres apps",
+      "cleanup": "Nettoyage"
+    },
+    "families": {
+      "email": {
+        "applies": "Ce style s'applique dans tes apps d'e-mail",
+        "example": "Exemple d'e-mail"
+      },
+      "chat": {
+        "applies": "Ce style s'applique dans tes messageries",
+        "example": "Exemple de message"
+      },
+      "documents": {
+        "applies": "Ce style s'applique dans tes traitements de texte et tes notes",
+        "example": "Exemple de document"
+      },
+      "code": {
+        "applies": "Ce style s'applique dans tes éditeurs de code et terminaux",
+        "example": "Exemple de message de commit"
+      },
+      "other": {
+        "applies": "Ce style s'applique partout ailleurs",
+        "example": "Exemple"
+      }
+    },
+    "apps": {
+      "none": "Aucune application dans cette famille pour l'instant.",
+      "listLabel": "Applications reconnues",
+      "remove": "Retirer {{app}}",
+      "inputLabel": "Nom du programme à ajouter",
+      "placeholder": "Par exemple : outlook.exe",
+      "add": "Ajouter une app",
+      "lead": "Voice reconnaît l'application au nom de son programme."
+    },
+    "tones": {
+      "formal": {
+        "title": "Formel",
+        "description": "Majuscules et ponctuation complètes."
+      },
+      "neutral": {
+        "title": "Neutre",
+        "description": "Majuscules, ponctuation légère."
+      },
+      "casual": {
+        "title": "Décontracté",
+        "description": "Ton relâché, ponctuation minimale."
+      }
+    },
+    "toneLegend": "Ton pour la famille {{family}}",
+    "toneNote": "Le ton change la casse et la ponctuation, jamais tes mots.",
+    "cleanup": {
+      "spoken": "Ce que tu as dit",
+      "quoted": "« {{text}} »",
+      "legend": "Niveau de nettoyage",
+      "result": "Texte collé",
+      "rawKept": "La version brute reste toujours disponible dans l'historique.",
+      "levels": {
+        "none": {
+          "title": "Aucun",
+          "description": "Le texte tel que tu l'as dit, mot pour mot."
+        },
+        "light": {
+          "title": "Léger",
+          "description": "Retire les hésitations, ajoute ponctuation et majuscules."
+        },
+        "medium": {
+          "title": "Moyen",
+          "description": "En plus, applique tes corrections orales et retire les répétitions."
+        }
+      }
+    },
+    "errors": {
+      "load": "Impossible de charger tes réglages de style.",
+      "save": "Impossible d'enregistrer ce choix.",
+      "preview": "Tu vois ici les réglages par défaut. Tes choix seront enregistrés dans une prochaine version."
+    }
+  },
+  "notes": {
+    "title": "Notes",
+    "lead": "Un bloc-notes pour tes idées, à taper ou à dicter.",
+    "new": "Nouvelle note",
+    "listLabel": "Tes notes",
+    "recent": "Récentes",
+    "untitled": "Sans titre",
+    "noPreview": "Aucun autre texte",
+    "search": {
+      "label": "Rechercher dans les notes",
+      "placeholder": "Rechercher",
+      "none": "Aucune note ne correspond."
+    },
+    "empty": {
+      "title": "Aucune note pour l'instant",
+      "body": "Note une idée au vol, tape-la ou dicte-la avec ton raccourci. Tout reste sur ton ordinateur."
+    },
+    "mode": {
+      "label": "Affichage de la note",
+      "write": "Écrire",
+      "preview": "Aperçu"
+    },
+    "status": {
+      "pending": "Modifications en attente",
+      "saving": "Enregistrement…",
+      "saved": "Enregistré",
+      "failed": "Échec de l'enregistrement"
+    },
+    "more": "Plus d'actions sur la note",
+    "delete": {
+      "action": "Supprimer la note",
+      "title": "Supprimer cette note ?",
+      "body": "« {{title}} » sera supprimée. Tu ne pourras pas la récupérer.",
+      "confirm": "Supprimer"
+    },
+    "editorLabel": "Texte de la note",
+    "placeholder": "Commence par un titre, puis écris ou dicte.",
+    "emptyPreview": "Rien à afficher pour l'instant.",
+    "markdownHint": "Mise en forme Markdown : # titre, **gras**, - liste. Enregistrement automatique.",
+    "pick": "Choisis une note à gauche, ou crée-en une.",
+    "errors": {
+      "load": "Impossible de charger tes notes.",
+      "create": "Impossible de créer une note.",
+      "delete": "Impossible de supprimer cette note."
+    }
+  },
+  "meetings": {
+    "title": "Réunions",
+    "lead": "Enregistre tes visios, relis la transcription et repars avec un résumé. Tout reste sur ton ordinateur.",
+    "start": {
+      "title": "Nouvelle réunion",
+      "lead": "Voice enregistre ton micro et le son du PC, puis transcrit au fil de l'eau.",
+      "input": "Micro",
+      "output": "Son du PC",
+      "name": "Titre (facultatif)",
+      "namePlaceholder": "Point hebdo avec le client",
+      "hint": "Sans titre, Voice nomme la réunion avec sa date et son heure. L'audio reste sur ton ordinateur jusqu'à ce que tu le supprimes.",
+      "action": "Démarrer la réunion",
+      "starting": "Démarrage…",
+      "defaultDevice": "Par défaut : {{name}}",
+      "windowsDefault": "Celui de Windows par défaut",
+      "devicesFailed": "Impossible de lister tes périphériques audio. Voice prendra ceux de Windows par défaut."
+    },
+    "live": {
+      "label": "Réunion en cours",
+      "recording": "Enregistrement en cours",
+      "untitled": "Réunion sans titre",
+      "elapsed": "Durée de la réunion",
+      "stop": "Arrêter la réunion",
+      "stopping": "Arrêt…",
+      "mic": "Ton micro",
+      "system": "Son du PC",
+      "levelOf": "Niveau : {{name}}",
+      "heard": "Capté",
+      "silentFor": "Aucun son depuis {{duration}}",
+      "pending_one": "{{count}} passage en attente de transcription",
+      "pending_other": "{{count}} passages en attente de transcription",
+      "upToDate": "Transcription à jour",
+      "transcript": "Transcription en direct",
+      "waiting": "Chaque phrase s'affiche quelques secondes après la fin de la prise de parole.",
+      "micDown": "Micro non capté",
+      "systemDown": "Son du PC non capté"
+    },
+    "alerts": {
+      "dismiss": "Masquer l'alerte",
+      "micSilent": {
+        "title": "Ton micro ne capte plus rien depuis 20 secondes.",
+        "action": "Vérifie qu'il n'est pas coupé, dans ta visio ou dans Windows. L'enregistrement continue."
+      },
+      "systemSilent": {
+        "title": "Le son du PC est muet depuis 20 secondes.",
+        "action": "Si tes interlocuteurs parlent, vérifie que la visio sort sur le périphérique choisi. Sinon, ignore ce message."
+      },
+      "deviceLost": {
+        "title": "Un périphérique audio a été débranché.",
+        "action": "Rebranche ton casque : la capture reprend dès qu'il revient. Ce qui est déjà enregistré est conservé."
+      },
+      "deviceBack": {
+        "title": "Capture reprise.",
+        "action": "Vérifie que c'est bien l'appareil que tu veux. Sinon, arrête la réunion et choisis-le au démarrage."
+      },
+      "transcriptionGap": {
+        "title": "Un passage n'a pas pu être transcrit.",
+        "action": "Son audio reste dans l'enregistrement : tu pourras le réécouter depuis la réunion. La transcription continue."
+      }
+    },
+    "list": {
+      "title": "Tes réunions",
+      "active": "En cours",
+      "noAudio": "Sans audio",
+      "more": "Plus d'actions sur « {{title}} »",
+      "moreShort": "Plus d'actions"
+    },
+    "actions": {
+      "rename": "Renommer",
+      "export": "Exporter en Markdown",
+      "deleteAudio": "Supprimer l'audio",
+      "delete": "Supprimer la réunion"
+    },
+    "summary": {
+      "title": "Résumé",
+      "state": {
+        "none": "Sans résumé",
+        "pending": "Résumé en cours",
+        "ready": "Résumé prêt",
+        "failed": "Résumé échoué"
+      },
+      "make": "Faire le résumé",
+      "redo": "Refaire le résumé",
+      "pending": "Résumé en cours… Ça peut prendre un moment pour une longue réunion.",
+      "failedTitle": "Le résumé n'a pas pu être fait.",
+      "failedBody": "Vérifie qu'un modèle de mise en forme est installé dans Modèles, puis refais le résumé.",
+      "none": "Pas encore de résumé. Lance-le quand tu veux.",
+      "nothingToSummarize": "Rien à résumer : la transcription est vide.",
+      "copy": "Copier le résumé"
+    },
+    "detail": {
+      "back": "Toutes les réunions",
+      "lead_one": "{{date}} · {{duration}} · {{count}} phrase",
+      "lead_other": "{{date}} · {{duration}} · {{count}} phrases",
+      "more": "Plus d'actions sur la réunion",
+      "transcript": "Transcription",
+      "clickHint": "Clique sur une phrase pour l'écouter.",
+      "playFrom": "Écouter à partir de",
+      "noTranscript": "Aucune phrase transcrite pour cette réunion.",
+      "audioDeleted": "L'audio de cette réunion a été supprimé. La transcription et le résumé restent.",
+      "liveBanner": "Une réunion est en cours ({{time}}).",
+      "liveShow": "Voir la réunion en cours"
+    },
+    "player": {
+      "label": "Lecteur audio",
+      "play": "Lire",
+      "pause": "Mettre en pause",
+      "back": "Reculer de {{count}} secondes",
+      "forward": "Avancer de {{count}} secondes",
+      "position": "Position dans l'audio",
+      "positionText": "{{current}} sur {{total}}",
+      "rate": "Vitesse de lecture",
+      "rateValue": "{{value}}×",
+      "failed": "Impossible de lire l'audio. Le fichier a peut-être été déplacé ou supprimé."
+    },
+    "rename": {
+      "title": "Renommer la réunion",
+      "label": "Titre",
+      "empty": "Donne un titre à la réunion.",
+      "confirm": "Renommer"
+    },
+    "delete": {
+      "title": "Supprimer cette réunion ?",
+      "body": "La réunion, son audio et sa transcription seront effacés.",
+      "confirm": "Supprimer la réunion"
+    },
+    "deleteAudio": {
+      "title": "Supprimer l'audio ?",
+      "body": "L'audio sera effacé. La transcription et le résumé restent.",
+      "confirm": "Supprimer l'audio"
+    },
+    "export": {
+      "filter": "Fichier Markdown",
+      "fallbackName": "reunion"
+    },
+    "empty": {
+      "title": "Aucune réunion pour l'instant",
+      "body": "Démarre une réunion au début de ta visio : la transcription s'affiche au fil de l'eau et le résumé arrive à la fin."
+    },
+    "errors": {
+      "load": "Impossible de charger tes réunions.",
+      "loadOne": "Impossible d'ouvrir cette réunion.",
+      "start": "Impossible de démarrer la réunion.",
+      "stop": "Impossible d'arrêter la réunion.",
+      "rename": "Impossible de renommer la réunion.",
+      "delete": "Impossible de supprimer la réunion.",
+      "deleteAudio": "Impossible de supprimer l'audio.",
+      "export": "Impossible d'exporter la réunion.",
+      "summarize": "Impossible de faire le résumé."
+    }
+  },
+  "models": {
+    "title": "Modèles",
+    "lead": "Choisis le modèle qui transforme ta voix en texte. Tout tourne sur ta carte graphique, sans internet.",
+    "asr": {
+      "title": "Reconnaissance vocale",
+      "note": "Le taux d'erreur est mesuré sur du français : plus il est bas, mieux c'est."
+    },
+    "roles": {
+      "accurate": {
+        "title": "Le plus précis",
+        "line": "Le meilleur résultat en français."
+      },
+      "balanced": {
+        "title": "Équilibré",
+        "line": "Presque aussi précis, un peu plus léger."
+      },
+      "fast": {
+        "title": "Le plus rapide",
+        "line": "Réponse quasi immédiate, idéal pour les phrases courtes."
+      }
+    },
+    "state": {
+      "unavailable": "Indisponible",
+      "checking": "Vérification",
+      "downloading": "Téléchargement",
+      "missing": "À télécharger",
+      "downloaded": "Téléchargé",
+      "active": "Utilisé"
+    },
+    "facts": {
+      "errors": "Taux d'erreur",
+      "size": "Taille",
+      "sizeUnknown": "Inconnue"
+    },
+    "actions": {
+      "download": "Télécharger {{size}}",
+      "cancel": "Arrêter",
+      "use": "Utiliser",
+      "delete": "Supprimer"
+    },
+    "errors": {
+      "download": "Impossible de télécharger {{name}}.",
+      "cancel": "Impossible d'arrêter le téléchargement de {{name}}.",
+      "select": "Impossible d'utiliser {{name}}.",
+      "delete": "Impossible de supprimer {{name}}."
+    },
+    "activeLine": "Ce modèle transcrit tes dictées.",
+    "downloadProgress": "Téléchargement de {{name}}",
+    "recommended": "Recommandé",
+    "current": {
+      "eyebrow": "Modèle utilisé",
+      "none": "Aucun modèle choisi",
+      "local": "Les modèles restent sur ton ordinateur. Tu peux en garder plusieurs et passer de l'un à l'autre."
+    },
+    "llm": {
+      "title": "Mise en forme",
+      "card": "Modèles de mise en forme",
+      "empty": "Aucun modèle de mise en forme n'est proposé dans cette version.",
+      "resume": "Reprendre le téléchargement",
+      "lead": "Il relit ta dictée avant le collage : ponctuation, hésitations, corrections orales et ton réglé dans Style. Il fait aussi tourner le mode commande. Prends le modèle recommandé, sauf si ta carte graphique a peu de mémoire.",
+      "legend": "Modèle de mise en forme",
+      "facts": "Téléchargement {{size}} · {{vram}} de mémoire graphique",
+      "selectedMissing": "Choisi, à télécharger",
+      "roles": {
+        "recommended": {
+          "badge": "Recommandé",
+          "line": "Conçu pour le français : il garde tes mots, applique tes corrections orales et répond en général en moins d'une seconde."
+        },
+        "alternative": {
+          "badge": "Alternative",
+          "line": "Un peu plus rapide et très fidèle à tes mots, mais pensé d'abord pour l'anglais : certaines tournures françaises peuvent sonner moins naturelles."
+        },
+        "light": {
+          "badge": "Le plus léger",
+          "line": "Petit et rapide, mais il suit mal la consigne : le plus souvent, Voice colle alors ta dictée sans mise en forme. Seulement pour une carte graphique avec peu de mémoire."
+        }
+      },
+      "state": {
+        "stopped": "En veille",
+        "starting": "Chargement…",
+        "ready": "Prêt",
+        "error": "En erreur"
+      }
+    }
+  },
+  "settings": {
+    "title": "Réglages",
+    "tabsLabel": "Sections des réglages",
+    "tabs": {
+      "general": "Général",
+      "system": "Système",
+      "experimental": "Expérimental",
+      "privacy": "Données et confidentialité",
+      "about": "À propos"
+    },
+    "leads": {
+      "general": "Ton raccourci et ton micro.",
+      "system": "Démarrage, barre flottante, sons et collage.",
+      "experimental": "Des fonctions encore en rodage. Active-les si tu veux les essayer.",
+      "privacy": "Ce que Voice garde, et comment l'effacer.",
+      "about": "Version et licences."
+    },
+    "general": {
+      "shortcuts": {
+        "title": "Raccourcis",
+        "lead": "Les touches qui lancent et arrêtent la dictée."
+      },
+      "dictate": {
+        "title": "Dicter",
+        "description": "Lance la dictée là où se trouve ton curseur."
+      },
+      "cancel": {
+        "title": "Annuler",
+        "description": "Arrête la dictée sans rien écrire."
+      },
+      "mode": {
+        "title": "Façon d'appuyer",
+        "description": "Choisis comment le raccourci démarre et arrête la dictée.",
+        "toggle": "Appui bref pour démarrer et arrêter",
+        "push_to_talk": "Maintenir pendant que tu parles",
+        "hold_or_toggle": "Les deux, selon la durée de l'appui"
+      },
+      "command": {
+        "title": "Mode commande",
+        "description": "Sélectionne un texte, appuie sur Ctrl+Win+Maj et dis ce qu'il faut en faire.",
+        "failed": "Impossible d'activer le mode commande"
+      },
+      "microphone": {
+        "title": "Micro",
+        "lead": "Le micro qui t'écoute.",
+        "device": "Micro utilisé",
+        "deviceDescription": "Si tu as plusieurs micros, choisis celui qui t'entend le mieux.",
+        "default": "Micro par défaut de Windows"
+      },
+      "micTest": {
+        "start": "Tester mon micro",
+        "stop": "Arrêter le test",
+        "meter": "Niveau du micro",
+        "unavailable": "Le test en direct arrive dans une prochaine version. En attendant, fais une dictée d'essai.",
+        "failed": "Impossible de démarrer le test du micro.",
+        "heard": "Je t'entends bien.",
+        "speak": "Parle normalement pour voir le niveau monter.",
+        "idle": "Lance le test et dis quelques mots."
+      }
+    },
+    "system": {
+      "startup": {
+        "title": "Démarrage",
+        "autostart": {
+          "title": "Lancer Voice à l'ouverture de session",
+          "description": "Voice est prêt dès que tu allumes ton ordinateur."
+        },
+        "hidden": {
+          "title": "Démarrer en arrière-plan",
+          "description": "Voice se lance sans ouvrir sa fenêtre."
+        },
+        "tray": {
+          "title": "Icône dans la zone de notification",
+          "description": "Garde Voice à portée de main, près de l'horloge."
+        }
+      },
+      "bar": {
+        "title": "Barre flottante",
+        "lead": "La petite barre qui t'accompagne pendant la dictée.",
+        "shown": {
+          "title": "Afficher la barre pendant la dictée",
+          "description": "Elle montre que Voice t'écoute, avec le temps écoulé."
+        },
+        "position": {
+          "title": "Position de la barre",
+          "description": "Où elle apparaît sur l'écran actif.",
+          "bottom": "En bas, au centre",
+          "top": "En haut, au centre"
+        },
+        "always": {
+          "title": "Afficher la barre en permanence",
+          "description": "Une petite barre discrète reste visible, prête à dicter d'un clic."
+        },
+        "hidden": {
+          "title": "Masquer la barre au partage d'écran",
+          "description": "Les personnes qui voient ton écran ne la voient pas."
+        }
+      },
+      "sound": {
+        "title": "Sons",
+        "feedback": {
+          "title": "Sons de début et de fin",
+          "description": "Un petit son t'indique quand Voice commence et arrête d'écouter."
+        },
+        "volume": "Volume des sons",
+        "mute": {
+          "title": "Couper le son des autres apps",
+          "description": "Coupe le son de l'ordinateur pendant que tu parles."
+        }
+      },
+      "paste": {
+        "title": "Collage",
+        "lead": "Comment le texte arrive dans l'application ouverte.",
+        "method": {
+          "title": "Méthode de collage",
+          "description": "Change-la seulement si le texte n'apparaît pas dans une application.",
+          "ctrl_v": "Ctrl+V",
+          "ctrl_shift_v": "Ctrl+Maj+V",
+          "shift_insert": "Maj+Inser",
+          "direct": "Saisie directe"
+        },
+        "clipboard": {
+          "title": "Presse-papiers",
+          "description": "Après le collage, garde ton presse-papiers tel quel ou laisses-y la dictée.",
+          "dont_modify": "Ne pas toucher au presse-papiers",
+          "copy_to_clipboard": "Laisser la dictée dans le presse-papiers"
+        },
+        "space": {
+          "title": "Ajouter une espace à la fin",
+          "description": "Pratique pour enchaîner plusieurs dictées."
+        }
+      },
+      "performance": {
+        "title": "Performances",
+        "unload": {
+          "title": "Libérer la mémoire graphique",
+          "description": "Décharge le modèle après un temps sans dictée. La dictée suivante démarre un peu plus lentement.",
+          "never": "Jamais",
+          "min_2": "Après 2 minutes",
+          "min_5": "Après 5 minutes",
+          "min_10": "Après 10 minutes",
+          "min_15": "Après 15 minutes",
+          "hour_1": "Après 1 heure"
+        },
+        "vad": {
+          "title": "Ignorer les silences",
+          "description": "Retire les passages sans voix avant la transcription."
+        }
+      },
+      "troubleshoot": {
+        "title": "Dépannage",
+        "lead": "Utile si quelque chose ne marche pas comme prévu.",
+        "delay": {
+          "title": "Délai avant collage",
+          "description": "Augmente-le si le début du texte se perd dans certaines applications.",
+          "unit": "ms"
+        },
+        "log": {
+          "title": "Niveau du journal",
+          "description": "Le journal technique ne contient jamais le texte de tes dictées.",
+          "error": "Erreurs",
+          "warn": "Avertissements",
+          "info": "Informations",
+          "debug": "Détails",
+          "trace": "Tout"
+        },
+        "folders": {
+          "title": "Dossiers",
+          "description": "Ouvre les dossiers de Voice dans l'Explorateur.",
+          "logs": "Ouvrir le journal",
+          "data": "Ouvrir les données"
+        },
+        "replay": {
+          "title": "Revoir la prise en main",
+          "description": "Refais les six étapes du premier lancement.",
+          "action": "Revoir"
+        }
+      }
+    },
+    "experimental": {
+      "section": "Fonctions expérimentales",
+      "lead": "Elles peuvent encore changer.",
+      "submit": {
+        "title": "Envoyer après la dictée",
+        "description": "Appuie sur une touche pour toi une fois le texte collé, par exemple dans une messagerie.",
+        "off": "Ne rien envoyer",
+        "enter": "Entrée",
+        "ctrl_enter": "Ctrl+Entrée"
+      },
+      "fillers": {
+        "title": "Retirer les « euh » sans mise en forme",
+        "description": "Supprime les hésitations même quand le nettoyage est sur Aucun."
+      },
+      "pressEnter": {
+        "title": "« Appuie sur Entrée » valide le message",
+        "description": "Finis ta dictée par « appuie sur Entrée » : Voice colle le texte puis appuie sur Entrée."
+      },
+      "learn": {
+        "title": "Apprendre de tes corrections",
+        "description": "Quand tu corriges un mot juste après une dictée, Voice te propose de l'ajouter à ton dictionnaire."
+      }
+    },
+    "privacy": {
+      "local": {
+        "title": "Tout reste sur ton ordinateur",
+        "audio": "Aucun enregistrement de ta voix n'est gardé sur le disque.",
+        "history": "Le texte de tes dictées est effacé automatiquement après 30 jours.",
+        "network": "Voice n'utilise internet que pour télécharger un modèle, quand tu le demandes."
+      },
+      "erase": {
+        "title": "Effacer mes données",
+        "lead": "Choisis ce que tu veux effacer. C'est définitif.",
+        "legend": "Données à effacer",
+        "categories": {
+          "dictations": "Dictées",
+          "dictionary": "Dictionnaire",
+          "snippets": "Extraits",
+          "notes": "Notes",
+          "all": "Tout"
+        },
+        "confirmLabel": "Tape {{word}} pour confirmer",
+        "action": "Effacer",
+        "result": {
+          "done": "C'est fait : les données choisies sont effacées.",
+          "failed": "L'effacement a échoué. Réessaie.",
+          "missing": "L'effacement arrive dans une prochaine version."
+        }
+      }
+    },
+    "about": {
+      "version": "Version {{version}}",
+      "local": "Dictée vocale 100 % locale pour Windows. Ta voix et tes textes ne quittent pas ton ordinateur.",
+      "licences": {
+        "title": "Licences",
+        "code": {
+          "name": "Code de base",
+          "licence": "Logiciel libre, licence MIT"
+        },
+        "font": {
+          "name": "Police Poppins",
+          "licence": "SIL Open Font License 1.1"
+        },
+        "icons": {
+          "name": "Icônes Lucide",
+          "licence": "Licence ISC"
+        },
+        "models": {
+          "name": "Modèles de reconnaissance vocale",
+          "licence": "Licence propre à chaque éditeur"
+        }
+      }
+    }
+  },
+  "micAccess": {
+    "title": "Voice n'a pas accès au micro",
+    "body": "Autorise l'accès au micro pour les applications de bureau dans les paramètres de Windows, puis reviens ici.",
+    "open": "Ouvrir les paramètres"
+  },
+  "onboarding": {
+    "progress": "Étape {{step}} sur {{count}}",
+    "back": "Retour",
+    "continue": "Continuer",
+    "welcome": {
+      "title": "Bienvenue dans Voice",
+      "lead": "Parle, Voice écrit. En quelques étapes, tout est prêt.",
+      "start": "Commencer",
+      "points": {
+        "shortcut": "Un raccourci pour dicter dans n'importe quelle application.",
+        "local": "Tout reste sur ton ordinateur, même sans internet.",
+        "gpu": "Ta carte graphique fait le travail, pour un texte qui arrive vite."
+      }
+    },
+    "microphone": {
+      "title": "Choisis ton micro",
+      "lead": "Prends celui qui t'entend le mieux, puis dis quelques mots.",
+      "legend": "Micros détectés",
+      "heard": "Je t'entends bien.",
+      "speak": "Parle normalement : la jauge doit monter.",
+      "meterLater": "La jauge en direct arrive bientôt. Tu testeras ton micro en dictant pour de vrai à l'étape 5."
+    },
+    "models": {
+      "title": "Télécharge les modèles",
+      "lead": "Un modèle pour comprendre ta voix, un autre pour mettre ton texte en forme. Le téléchargement démarre tout seul.",
+      "asrFacts": "Reconnaissance vocale, le plus précis en français · {{size}}",
+      "ready": "Prêt",
+      "progressLabel": "Téléchargement de {{name}}",
+      "progress": "{{done}} sur {{total}} · {{percent}} %",
+      "starting": "Démarrage du téléchargement…",
+      "checking": "Vérification du fichier…",
+      "missing": "Ce modèle est introuvable dans le catalogue.",
+      "failed": "Le téléchargement a échoué. Vérifie ta connexion et réessaie.",
+      "retry": "Réessayer",
+      "eta_one": "encore {{count}} minute",
+      "eta_other": "encore {{count}} minutes",
+      "llm": "Mise en forme",
+      "llmFacts": "Mise en forme et mode commande · {{size}}",
+      "llmNext": "Il se télécharge juste après le modèle de reconnaissance vocale.",
+      "keepGoing": "Tu peux continuer : le téléchargement se poursuit en arrière-plan.",
+      "note": "C'est le seul moment où Voice utilise internet. Ensuite, tout fonctionne hors ligne."
+    },
+    "shortcut": {
+      "title": "Ton raccourci",
+      "lead": "Un seul raccourci pour dicter partout. Essaie-le maintenant.",
+      "tap": {
+        "title": "Appui bref",
+        "body": "La dictée démarre. Appuie encore pour arrêter et coller."
+      },
+      "hold": {
+        "title": "Appui long",
+        "body": "Parle tant que tu tiens les touches. Relâche pour coller."
+      },
+      "keysLabel": "Touches du raccourci de dictée",
+      "worked": "Parfait, Voice reçoit bien ton raccourci.",
+      "press": "Appuie sur les touches : elles s'allument.",
+      "conflict": {
+        "title": "Rien ne s'allume ?",
+        "body": "Une autre application utilise peut-être ce raccourci. Choisis-en un autre.",
+        "fallback": "Utiliser <keys/>"
+      }
+    },
+    "try": {
+      "title": "Essaie dans un e-mail",
+      "lead": "Le curseur est dans le message. Appuie sur <keys/>, dis une phrase, puis appuie à nouveau.",
+      "window": "Faux e-mail d'essai",
+      "windowTitle": "Nouveau message",
+      "to": "À",
+      "recipient": "Claire",
+      "subject": "Objet",
+      "subjectValue": "Rendez-vous",
+      "fieldLabel": "Corps du message",
+      "placeholder": "Par exemple : « Bonjour Claire, je te confirme le rendez-vous de jeudi à 10 heures. »",
+      "skip": "Passer",
+      "state": {
+        "waiting": "En attente de ta dictée.",
+        "listening": "Voice t'écoute…",
+        "working": "Voice écrit…",
+        "success": "Bravo, ton texte est arrivé dans l'e-mail.",
+        "nothingTyped": "Le texte n'est pas arrivé dans le message. Clique dedans et réessaie.",
+        "silent": "Voice n'a rien entendu. Vérifie ton micro et réessaie.",
+        "noWords": "Aucun mot reconnu. Parle un peu plus fort et réessaie.",
+        "failed": "La transcription a échoué. Réessaie."
+      }
+    },
+    "done": {
+      "title": "C'est prêt",
+      "lead": "Voice t'attend dans n'importe quelle application.",
+      "finish": "Ouvrir Voice",
+      "reminder": "Appuie sur ce raccourci pour dicter, où que tu sois.",
+      "tray": "Voice reste dans la zone de notification, près de l'horloge.",
+      "atLogin": {
+        "title": "Lancer Voice à l'ouverture de session",
+        "description": "Voice sera prêt dès que tu allumes ton ordinateur."
+      }
+    }
+  },
+  "overlay": {
+    "idle": "Appuie sur {{keys}} pour dicter",
+    "listening": "Voice t'écoute",
+    "listeningCommand": "Mode commande : dis ce qu'il faut faire du texte sélectionné",
+    "commandMode": "Mode commande",
+    "transcribing": "Transcription…",
+    "formatting": "Mise en forme…",
+    "error": "Une erreur est survenue",
+    "cancel": "Annuler la dictée",
+    "stop": "Arrêter et coller",
+    "dismiss": "Fermer",
+    "suggestion": {
+      "label": "Ajouter un mot au dictionnaire",
+      "fallback": "Ajouter « {{word}} » à ton dictionnaire ?",
+      "failed": "Impossible d'ajouter ce mot au dictionnaire.",
+      "ignore": "Ignorer",
+      "add": "Ajouter"
+    }
+  },
+  "tray": {
+    "settings": "Ouvrir Voice",
+    "checkUpdates": "Chercher une mise à jour",
+    "copyLastTranscript": "Copier la dernière dictée",
+    "unloadModel": "Libérer la mémoire graphique",
+    "model": "Modèle",
+    "quit": "Quitter",
+    "cancel": "Annuler",
+    "language": "Langue",
+    "autoLanguage": "Automatique",
+    "otherLanguages": "Autres langues"
+  },
+  "errors": {
+    "micPermissionDeniedTitle": "Accès au micro refusé",
+    "micPermissionDenied": "Active l'accès au micro dans Paramètres > Confidentialité et sécurité > Microphone, y compris pour les applications de bureau.",
+    "noInputDeviceTitle": "Aucun micro trouvé",
+    "noInputDevice": "Branche un micro ou un casque, puis réessaie.",
+    "microphoneSilentTitle": "Le micro n'envoie aucun son",
+    "microphoneSilent": "Vérifie que ton micro n'est pas coupé, ou choisis-en un autre dans Réglages.",
+    "recordingFailedTitle": "L'enregistrement a échoué",
+    "modelLoadFailedTitle": "Le modèle n'a pas pu se charger",
+    "modelLoadFailed": "Réessaie, ou choisis un autre modèle dans Modèles.",
+    "noModelSelectedTitle": "Aucun modèle choisi",
+    "noModelSelected": "Télécharge ou choisis un modèle dans Modèles.",
+    "modelDownloadFailed": "Le téléchargement a échoué",
+    "pasteFailedTitle": "Le texte n'a pas pu être collé",
+    "pasteFailed": "L'application ouverte n'a pas accepté le texte. Tu le retrouves dans Historique.",
+    "pasteBlockedElevatedTitle": "Collage bloqué par une application administrateur",
+    "pasteBlockedElevated": "Cette application tourne en administrateur, Voice ne peut pas y coller. Copie ta dictée depuis Historique.",
+    "postProcessFailedTitle": "Collé sans mise au propre",
+    "postProcessFailed": "La mise au propre n'a pas abouti, le texte a été collé tel quel.",
+    "filePostProcessFailedTitle": "Transcrit sans mise au propre",
+    "filePostProcessFailed": "La mise au propre n'a pas abouti, le texte a été enregistré tel quel.",
+    "fileTranscriptionFailedTitle": "La transcription du fichier a échoué",
+    "transcriptionFailedTitle": "La transcription a échoué"
+  }
+}

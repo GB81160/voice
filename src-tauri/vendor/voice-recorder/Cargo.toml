@@ -1,0 +1,28 @@
+# Copie interne de la bibliothèque de capture micro, licence MIT (voir LICENSE).
+# Voice n'en garde que la partie Windows ; elle s'appuie sur cpal 0.18.2.
+[package]
+edition = "2024"
+rust-version = "1.88"
+name = "voice-recorder"
+version = "0.1.1"
+description = "Capture micro de Voice : audio exact, ordonné et découpé en trames"
+license = "MIT"
+publish = false
+
+[features]
+test-backend = []
+
+[lib]
+name = "voice_recorder"
+path = "src/lib.rs"
+
+[dependencies]
+cpal = "=0.18.2"
+dasp_sample = "0.11"
+log = "0.4"
+rtrb = "0.4.0"
+rubato = "=5.0.0"
+
+[dependencies.windows]
+version = "0.62"
+features = ["Win32_System_Registry"]

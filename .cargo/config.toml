@@ -1,0 +1,10 @@
+[env]
+# Pas de dépendance à une bibliothèque BLAS système (sans gain mesuré).
+TRANSCRIBE_CMAKE_ARGS = "-DTRANSCRIBE_USE_SYSTEM_BLAS=OFF"
+# transcribe.cpp précompilé par scripts/build-transcribe.ps1 (Vulkan, backends
+# dynamiques). Le build.rs de transcribe-cpp-sys compile sinon à travers une jonction
+# %LOCALAPPDATA%\tcs où CMake 4.4 peut échouer.
+TRANSCRIBE_DIR = { value = ".cache/transcribe-0.5.0", relative = true }
+# Runtime Visual C++ copié par scripts/preparer-dependances.ps1 ; build.rs le place
+# à côté de voice.exe pour qu'il tourne sur un PC où ce runtime n'est pas installé.
+VOICE_VC_REDIST_DIRS = { value = ".cache/vcredist", relative = true }

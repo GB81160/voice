@@ -1,0 +1,11 @@
+# Généré par Cargo
+# contiendra les fichiers compilés et les exécutables
+/target/
+
+# Généré par Tauri
+# contiendra les fichiers de schéma pour l'autocomplétion des capabilities
+/gen/schemas
+
+# Copiées par build.rs : DLL de transcribe-cpp et du runtime VC++, livrées
+# à côté de l'exécutable via tauri.windows.conf.json.
+/transcribe-libs/

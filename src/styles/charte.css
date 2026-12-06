@@ -1,0 +1,659 @@
+/*
+ * Charte graphique de Voice.
+ *
+ * Chaque valeur de la charte vit ici une seule fois, en variable --ubd-*. Le thème
+ * Tailwind (App.css) et les classes .ubd-* ci-dessous ne lisent que ces
+ * variables : aucune couleur en dur ailleurs dans le front.
+ *
+ * Un seul accent (#df9654), toujours avec du texte ink dessus. Des bordures
+ * plutôt que des ombres. Pas de thème sombre en v1.
+ */
+
+:root {
+  /* ---------- Couleurs de la source ---------- */
+  --ubd-ink: #282624;
+  --ubd-muted: #6e655f;
+  /* 4.4:1 sur paper : légendes uniquement. */
+  --ubd-caption: #81756a;
+  --ubd-paper: #fffdf9;
+  --ubd-paper-alt: #f9f6f0;
+  --ubd-canvas: #f0f0f0;
+  /* Décoratif : ne délimite pas un contrôle. */
+  --ubd-line: #e6ddd5;
+  /* 1.7:1 : bordure de champ secondaire seulement, sinon accent-line. */
+  --ubd-line-strong: #cfc2b5;
+  --ubd-accent: #df9654;
+  --ubd-accent-hover: #d58b48;
+  /* 3.1:1 sur paper : contour des champs, interrupteurs, onglet actif. */
+  --ubd-accent-line: #c78342;
+  --ubd-accent-soft: #fbf0e3;
+  --ubd-accent-soft-hover: #f5e2cb;
+  --ubd-accent-on-dark: #e9b683;
+  --ubd-focus: #9a652f;
+  --ubd-surface-dark: #302c29;
+  --ubd-on-dark-muted: #ddd0c6;
+  --ubd-neutral-soft: #f0ece4;
+  --ubd-neutral-ink: #5b5148;
+  --ubd-switch-off: #d9d3cd;
+  --ubd-danger: #b5422e;
+  --ubd-danger-soft: #fff3ee;
+  --ubd-danger-ink: #792719;
+
+  /*
+   * ---------- Ajouts Voice (PRD §5), absents de la source ----------
+   * Teintes sourdes et sombres, pour qu'aucune ne concurrence l'accent :
+   *  - success #3d6b45 (vert mousse) : 6.1:1 sur paper, 5.5:1 sur success-soft.
+   *  - success-ink #2c4f32 : texte sur success-soft, 8.3:1.
+   *  - warning #8a6212 (ocre brun) : 5.4:1 sur paper, 4.9:1 sur warning-soft.
+   *  - warning-ink #5f430b : texte sur warning-soft, 8.3:1.
+   * Ratios calculés avec la formule WCAG 2.1 (luminance relative).
+   */
+  --ubd-success: #3d6b45;
+  --ubd-success-soft: #edf4ec;
+  --ubd-success-ink: #2c4f32;
+  --ubd-warning: #8a6212;
+  --ubd-warning-soft: #fbf3dc;
+  --ubd-warning-ink: #5f430b;
+
+  /* ---------- Typographie ---------- */
+  --ubd-font: "Poppins", "Inter", "Helvetica", "Arial", sans-serif;
+
+  /* ---------- Espacements (échelle irrégulière de la source) ---------- */
+  --ubd-space-1: 5px;
+  --ubd-space-2: 7px;
+  --ubd-space-3: 10px;
+  --ubd-space-4: 14px;
+  --ubd-space-5: 20px;
+  --ubd-space-6: 22px;
+  --ubd-space-7: 26px;
+
+  /* ---------- Rayons ---------- */
+  --ubd-radius-xs: 7px;
+  --ubd-radius-sm: 8px;
+  --ubd-radius-md: 12px;
+  --ubd-radius-lg: 16px;
+  --ubd-radius-pill: 999px;
+
+  /* ---------- Ombres (quasi nulles : la bordure fait le travail) ---------- */
+  --ubd-shadow-card: 0 3px 9px rgba(64, 48, 39, 0.012);
+  --ubd-shadow-bar: 0 3px 9px rgba(64, 48, 39, 0.04);
+  --ubd-shadow-button: 0 2px 5px rgba(64, 48, 39, 0.07);
+  --ubd-shadow-tab:
+    inset 0 0 0 1px var(--ubd-accent-line), 0 2px 5px rgba(51, 39, 30, 0.047);
+
+  /* ---------- Tailles ---------- */
+  --ubd-control-height: 38px;
+  --ubd-control-height-lg: 44px;
+  --ubd-switch-width: 43px;
+  --ubd-switch-height: 24px;
+}
+
+/* ---------- Composants de base ---------- */
+
+/* Dans des couches : les utilitaires Tailwind (couche utilities) peuvent
+   ajuster un composant (taille, marge) sans !important. */
+@layer base {
+/* Focus clavier visible partout, jamais au clic souris. */
+/* Les conteneurs qui reçoivent le focus par script (tabindex -1 : main, titres d'étape) n'ont pas d'anneau. */
+:where(a, button, input, select, textarea, summary, [tabindex]:not([tabindex="-1"])):focus-visible {
+  outline: 2px solid var(--ubd-focus);
+  outline-offset: 2px;
+}
+
+}
+
+@layer components {
+.ubd-eyebrow {
+  font-size: 12px;
+  line-height: 1.4;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--ubd-muted);
+}
+
+.ubd-page-title {
+  font-size: 34px;
+  line-height: 1.2;
+  font-weight: 600;
+  letter-spacing: -1.1px;
+  color: var(--ubd-ink);
+}
+
+.ubd-lead {
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--ubd-muted);
+}
+
+.ubd-section-title {
+  font-size: 21px;
+  line-height: 1.3;
+  font-weight: 600;
+  color: var(--ubd-ink);
+}
+
+.ubd-card-title {
+  font-size: 17px;
+  line-height: 1.35;
+  font-weight: 600;
+  color: var(--ubd-ink);
+}
+
+.ubd-card {
+  background: var(--ubd-paper);
+  border: 1px solid var(--ubd-line);
+  border-radius: var(--ubd-radius-lg);
+  box-shadow: var(--ubd-shadow-card);
+}
+
+.ubd-card-alt {
+  background: var(--ubd-paper-alt);
+  border: 1px solid var(--ubd-line);
+  border-radius: var(--ubd-radius-lg);
+}
+
+/* Boutons : principal (accent + ink), secondaire (accent-soft), discret. */
+.ubd-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: var(--ubd-control-height);
+  padding: 0 var(--ubd-space-4);
+  border-radius: var(--ubd-radius-sm);
+  border: 1px solid var(--ubd-accent-line);
+  background: var(--ubd-accent-soft);
+  color: var(--ubd-ink);
+  font: inherit;
+  font-size: 12px;
+  line-height: 1.4;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition:
+    background-color 120ms ease,
+    border-color 120ms ease;
+}
+.ubd-button:hover:not(:disabled) {
+  background: var(--ubd-accent-soft-hover);
+}
+.ubd-button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+.ubd-button--primary {
+  min-height: var(--ubd-control-height-lg);
+  padding: 0 var(--ubd-space-6);
+  background: var(--ubd-accent);
+  border-color: var(--ubd-accent-line);
+  box-shadow: var(--ubd-shadow-button);
+  font-size: 13px;
+}
+.ubd-button--primary:hover:not(:disabled) {
+  background: var(--ubd-accent-hover);
+}
+.ubd-button--quiet {
+  background: transparent;
+  border-color: transparent;
+}
+.ubd-button--quiet:hover:not(:disabled) {
+  background: var(--ubd-accent-soft);
+}
+.ubd-button--danger {
+  background: var(--ubd-danger-soft);
+  border-color: var(--ubd-danger);
+  color: var(--ubd-danger-ink);
+}
+.ubd-button--danger:hover:not(:disabled) {
+  background: var(--ubd-danger-soft);
+  border-color: var(--ubd-danger-ink);
+}
+.ubd-button--small {
+  min-height: 30px;
+  padding: 0 var(--ubd-space-3);
+}
+.ubd-icon-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: var(--ubd-radius-sm);
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--ubd-muted);
+  cursor: pointer;
+}
+.ubd-icon-button:hover:not(:disabled) {
+  background: var(--ubd-accent-soft);
+  color: var(--ubd-ink);
+}
+.ubd-icon-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Badges : l'état en un mot. */
+.ubd-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px var(--ubd-space-3);
+  border-radius: var(--ubd-radius-pill);
+  background: var(--ubd-neutral-soft);
+  color: var(--ubd-neutral-ink);
+  font-size: 11px;
+  line-height: 1.5;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.ubd-badge--accent {
+  background: var(--ubd-accent-soft);
+  color: var(--ubd-ink);
+  box-shadow: inset 0 0 0 1px var(--ubd-accent-line);
+}
+.ubd-badge--success {
+  background: var(--ubd-success-soft);
+  color: var(--ubd-success-ink);
+}
+.ubd-badge--warning {
+  background: var(--ubd-warning-soft);
+  color: var(--ubd-warning-ink);
+}
+.ubd-badge--danger {
+  background: var(--ubd-danger-soft);
+  color: var(--ubd-danger-ink);
+}
+
+/* Interrupteur : rail switch-off, actif accent, contour accent-line. */
+.ubd-switch {
+  position: relative;
+  flex: none;
+  width: var(--ubd-switch-width);
+  height: var(--ubd-switch-height);
+  border-radius: var(--ubd-radius-pill);
+  border: 1px solid var(--ubd-accent-line);
+  background: var(--ubd-switch-off);
+  cursor: pointer;
+  transition: background-color 120ms ease;
+}
+.ubd-switch::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--ubd-paper);
+  border: 1px solid var(--ubd-accent-line);
+  transition: transform 120ms ease;
+}
+.ubd-switch[aria-checked="true"] {
+  background: var(--ubd-accent);
+}
+.ubd-switch[aria-checked="true"]::after {
+  transform: translateX(19px);
+}
+.ubd-switch:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Champs : contour accent-line (3.1:1 sur paper), fond paper. */
+.ubd-field {
+  width: 100%;
+  min-height: var(--ubd-control-height);
+  padding: 0 var(--ubd-space-3);
+  border-radius: var(--ubd-radius-sm);
+  border: 1px solid var(--ubd-accent-line);
+  background: var(--ubd-paper);
+  color: var(--ubd-ink);
+  font: inherit;
+  font-size: 13px;
+}
+/* Un champ avec une icône en tête (recherche). */
+.ubd-field--icon {
+  padding-inline-start: 38px;
+}
+.ubd-field::placeholder {
+  color: var(--ubd-muted);
+}
+.ubd-field:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+textarea.ubd-field {
+  padding: var(--ubd-space-3);
+  line-height: 1.5;
+  resize: vertical;
+}
+select.ubd-field {
+  appearance: none;
+  padding-right: 32px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23282624' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 10px center;
+  cursor: pointer;
+}
+
+/* Notices : erreur, avertissement, succès, information. */
+.ubd-notice {
+  display: flex;
+  gap: var(--ubd-space-3);
+  align-items: flex-start;
+  padding: var(--ubd-space-4);
+  border-radius: var(--ubd-radius-sm);
+  border: 1px solid var(--ubd-line);
+  border-left-width: 3px;
+  background: var(--ubd-paper-alt);
+  color: var(--ubd-ink);
+  font-size: 13px;
+  line-height: 1.5;
+}
+.ubd-notice--danger {
+  background: var(--ubd-danger-soft);
+  border-color: var(--ubd-danger);
+  color: var(--ubd-danger-ink);
+}
+.ubd-notice--warning {
+  background: var(--ubd-warning-soft);
+  border-color: var(--ubd-warning);
+  color: var(--ubd-warning-ink);
+}
+.ubd-notice--success {
+  background: var(--ubd-success-soft);
+  border-color: var(--ubd-success);
+  color: var(--ubd-success-ink);
+}
+
+/* Touches de clavier. Le navigateur met <kbd> en chasse fixe : Poppins partout. */
+kbd {
+  font-family: var(--ubd-font);
+}
+.ubd-kbd {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 28px;
+  height: 26px;
+  padding: 0 8px;
+  border-radius: var(--ubd-radius-xs);
+  border: 1px solid var(--ubd-accent-line);
+  background: var(--ubd-paper);
+  box-shadow: 0 2px 0 var(--ubd-accent-line);
+  color: var(--ubd-ink);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+/* Barre de progression. */
+.ubd-progress {
+  height: 6px;
+  border-radius: var(--ubd-radius-pill);
+  background: var(--ubd-neutral-soft);
+  overflow: hidden;
+}
+.ubd-progress > span {
+  display: block;
+  height: 100%;
+  background: var(--ubd-accent);
+  border-radius: inherit;
+  transition: width 200ms ease;
+}
+
+/* ======================================================================
+ * Composants ajoutés pour l'interface Voice (refonte du 3 décembre 2026).
+ * Toujours les mêmes jetons : aucune couleur en dur.
+ * ==================================================================== */
+
+/* Case à cocher : contour accent-line, cochée accent avec coche ink. */
+.ubd-check {
+  appearance: none;
+  flex: none;
+  display: inline-grid;
+  place-content: center;
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  border-radius: 5px;
+  border: 1px solid var(--ubd-accent-line);
+  background: var(--ubd-paper);
+  cursor: pointer;
+}
+.ubd-check::before {
+  content: "";
+  width: 10px;
+  height: 10px;
+  transform: scale(0);
+  transition: transform 100ms ease;
+  background: var(--ubd-ink);
+  clip-path: polygon(14% 44%, 0 65%, 50% 100%, 100% 16%, 80% 0%, 43% 62%);
+}
+.ubd-check:checked {
+  background: var(--ubd-accent);
+}
+.ubd-check:checked::before {
+  transform: scale(1);
+}
+.ubd-check:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Barre de commande : onglets sur surface-dark, actif en accent-soft. */
+.ubd-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ubd-space-1);
+  padding: var(--ubd-space-2);
+  border-radius: var(--ubd-radius-md);
+  background: var(--ubd-surface-dark);
+  box-shadow: var(--ubd-shadow-bar);
+}
+.ubd-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 36px;
+  padding: 0 var(--ubd-space-4);
+  border: 0;
+  border-radius: var(--ubd-radius-sm);
+  background: transparent;
+  color: var(--ubd-on-dark-muted);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.ubd-tab:hover {
+  color: var(--ubd-paper);
+  background: color-mix(in srgb, var(--ubd-paper) 8%, transparent);
+}
+.ubd-tab[aria-selected="true"] {
+  background: var(--ubd-accent-soft);
+  color: var(--ubd-ink);
+  box-shadow: var(--ubd-shadow-tab);
+}
+/* Sur fond sombre, le focus reste visible : contour accent-on-dark. */
+.ubd-tabs :focus-visible {
+  outline-color: var(--ubd-accent-on-dark);
+}
+
+/* Navigation latérale des réglages (fond clair). */
+.ubd-side-tab {
+  display: flex;
+  align-items: center;
+  gap: var(--ubd-space-3);
+  width: 100%;
+  min-height: 38px;
+  padding: 0 var(--ubd-space-3);
+  border: 0;
+  border-radius: var(--ubd-radius-sm);
+  background: transparent;
+  color: var(--ubd-muted);
+  font: inherit;
+  font-weight: 500;
+  text-align: start;
+  cursor: pointer;
+}
+.ubd-side-tab:hover {
+  background: var(--ubd-accent-soft);
+  color: var(--ubd-ink);
+}
+.ubd-side-tab[aria-selected="true"],
+.ubd-side-tab[aria-current="page"] {
+  background: var(--ubd-accent-soft);
+  color: var(--ubd-ink);
+  box-shadow: inset 3px 0 0 var(--ubd-accent-line);
+}
+
+/* Fenêtre modale native (<dialog>) : carte paper, fond voilé d'encre. */
+.ubd-dialog {
+  /* Le reset de Tailwind met les marges à zéro, ce qui décentre un <dialog> modal. */
+  margin: auto;
+  padding: 0;
+  border: 1px solid var(--ubd-line);
+  border-radius: var(--ubd-radius-lg);
+  background: var(--ubd-paper);
+  color: var(--ubd-ink);
+  max-width: calc(100vw - 48px);
+  max-height: calc(100vh - 48px);
+}
+.ubd-dialog::backdrop {
+  background: rgba(40, 38, 36, 0.38);
+}
+
+/* Menu déroulant. */
+.ubd-menu {
+  position: absolute;
+  z-index: 40;
+  min-width: 220px;
+  padding: var(--ubd-space-1);
+  border: 1px solid var(--ubd-line);
+  border-radius: var(--ubd-radius-md);
+  background: var(--ubd-paper);
+}
+.ubd-menu-item {
+  display: flex;
+  align-items: center;
+  gap: var(--ubd-space-3);
+  width: 100%;
+  min-height: 34px;
+  padding: 0 var(--ubd-space-3);
+  border: 0;
+  border-radius: var(--ubd-radius-sm);
+  background: transparent;
+  color: var(--ubd-ink);
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+.ubd-menu-item:hover,
+.ubd-menu-item:focus-visible {
+  background: var(--ubd-accent-soft);
+  outline-offset: -2px;
+}
+.ubd-menu-item--danger {
+  color: var(--ubd-danger-ink);
+}
+
+/* Puce (mot du dictionnaire, app reconnue). */
+.ubd-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ubd-space-2);
+  min-height: 34px;
+  padding: 0 var(--ubd-space-3);
+  border-radius: var(--ubd-radius-xs);
+  border: 1px solid var(--ubd-line);
+  background: var(--ubd-paper);
+  color: var(--ubd-ink);
+}
+
+/* Surlignage de ce qui change dans un exemple ou une recherche. */
+.ubd-mark {
+  border-radius: 3px;
+  background: var(--ubd-accent-soft-hover);
+  box-shadow: inset 0 -2px 0 var(--ubd-accent-line);
+  color: var(--ubd-ink);
+}
+
+/* Actions qui apparaissent au survol ou au focus d'une ligne. */
+.ubd-reveal {
+  opacity: 0;
+  transition: opacity 120ms ease;
+}
+.ubd-row:hover .ubd-reveal,
+.ubd-row:focus-within .ubd-reveal,
+.ubd-reveal[data-open="true"],
+.ubd-row[data-selected="true"] .ubd-reveal {
+  opacity: 1;
+}
+@media (hover: none) {
+  .ubd-reveal {
+    opacity: 1;
+  }
+}
+
+/* Texte Markdown rendu dans les notes. */
+.ubd-prose {
+  font-size: 14px;
+  line-height: 1.65;
+  color: var(--ubd-ink);
+}
+.ubd-prose > * + * {
+  margin-top: 0.7em;
+}
+.ubd-prose h1 {
+  font-size: 24px;
+  line-height: 1.25;
+  font-weight: 600;
+  letter-spacing: -0.5px;
+}
+.ubd-prose h2 {
+  font-size: 19px;
+  font-weight: 600;
+}
+.ubd-prose h3 {
+  font-size: 16px;
+  font-weight: 600;
+}
+.ubd-prose ul {
+  list-style: disc;
+  padding-inline-start: 1.4em;
+}
+.ubd-prose ol {
+  list-style: decimal;
+  padding-inline-start: 1.4em;
+}
+.ubd-prose blockquote {
+  border-inline-start: 3px solid var(--ubd-accent-line);
+  padding-inline-start: var(--ubd-space-4);
+  color: var(--ubd-muted);
+}
+.ubd-prose code {
+  padding: 1px 5px;
+  border-radius: 5px;
+  background: var(--ubd-neutral-soft);
+  font-size: 0.92em;
+}
+.ubd-prose a {
+  color: var(--ubd-ink);
+  text-decoration: underline;
+  text-decoration-color: var(--ubd-accent-line);
+}
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 1ms !important;
+    transition-duration: 1ms !important;
+  }
+}
+

@@ -1,0 +1,105 @@
+/* Détection des classes limitée à src/ : depuis la racine, elle parcourait la
+   sortie du build Rust et la 1re compilation CSS en dev prenait ~16 s. */
+@import "tailwindcss" source(".");
+@import "./styles/charte.css";
+
+/* Tokens de la charte exposés comme utilitaires Tailwind (bg-paper, text-muted,
+   border-line, rounded-card…). Les valeurs viennent de styles/charte.css. */
+@theme inline {
+  --color-*: initial;
+  --color-transparent: transparent;
+  --color-current: currentColor;
+  --color-ink: var(--ubd-ink);
+  --color-muted: var(--ubd-muted);
+  --color-caption: var(--ubd-caption);
+  --color-paper: var(--ubd-paper);
+  --color-paper-alt: var(--ubd-paper-alt);
+  --color-canvas: var(--ubd-canvas);
+  --color-line: var(--ubd-line);
+  --color-line-strong: var(--ubd-line-strong);
+  --color-accent: var(--ubd-accent);
+  --color-accent-hover: var(--ubd-accent-hover);
+  --color-accent-line: var(--ubd-accent-line);
+  --color-accent-soft: var(--ubd-accent-soft);
+  --color-accent-soft-hover: var(--ubd-accent-soft-hover);
+  --color-accent-on-dark: var(--ubd-accent-on-dark);
+  --color-focus: var(--ubd-focus);
+  --color-surface-dark: var(--ubd-surface-dark);
+  --color-on-dark-muted: var(--ubd-on-dark-muted);
+  --color-neutral-soft: var(--ubd-neutral-soft);
+  --color-neutral-ink: var(--ubd-neutral-ink);
+  --color-switch-off: var(--ubd-switch-off);
+  --color-danger: var(--ubd-danger);
+  --color-danger-soft: var(--ubd-danger-soft);
+  --color-danger-ink: var(--ubd-danger-ink);
+  --color-success: var(--ubd-success);
+  --color-success-soft: var(--ubd-success-soft);
+  --color-success-ink: var(--ubd-success-ink);
+  --color-warning: var(--ubd-warning);
+  --color-warning-soft: var(--ubd-warning-soft);
+  --color-warning-ink: var(--ubd-warning-ink);
+
+  --font-sans: var(--ubd-font);
+
+  --radius-chip: var(--ubd-radius-xs);
+  --radius-control: var(--ubd-radius-sm);
+  --radius-bar: var(--ubd-radius-md);
+  --radius-card: var(--ubd-radius-lg);
+
+  --spacing-u1: var(--ubd-space-1);
+  --spacing-u2: var(--ubd-space-2);
+  --spacing-u3: var(--ubd-space-3);
+  --spacing-u4: var(--ubd-space-4);
+  --spacing-u5: var(--ubd-space-5);
+  --spacing-u6: var(--ubd-space-6);
+  --spacing-u7: var(--ubd-space-7);
+
+  --text-body: 13px;
+  --text-body--line-height: 1.4;
+  --text-label: 12px;
+  --text-badge: 11px;
+  --text-micro: 10px;
+}
+
+:root {
+  font-family: var(--ubd-font);
+  font-size: 13px;
+  line-height: 1.4;
+  font-weight: 400;
+  color: var(--ubd-ink);
+  background-color: var(--ubd-canvas);
+  color-scheme: light;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background-color: var(--ubd-canvas);
+}
+
+::selection {
+  background: var(--ubd-accent-soft-hover);
+  color: var(--ubd-ink);
+}
+
+/* Barre de défilement discrète, teintée encre. */
+::-webkit-scrollbar {
+  width: 12px;
+  height: 12px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background-color: var(--ubd-line-strong);
+  border-radius: 20px;
+  border: 3px solid transparent;
+  background-clip: content-box;
+  min-height: 32px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background-color: var(--ubd-muted);
+}
