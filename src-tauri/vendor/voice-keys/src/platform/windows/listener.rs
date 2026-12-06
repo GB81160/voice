@@ -4,6 +4,7 @@ use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::mpsc::{self, Sender};
 use std::sync::Arc;
 use std::thread::{self, JoinHandle};
+use std::time::{Duration, Instant};
 
 use windows::core::PCWSTR;
 use windows::Win32::Foundation::{HWND, LPARAM, LRESULT, WPARAM};
@@ -26,13 +27,19 @@ use windows::Win32::UI::WindowsAndMessaging::{
 
 use crate::error::Result;
 use crate::platform::state::{
-    release_events, stale_modifiers, swallow_modifier_event, BlockingHotkeys, RECONCILABLE,
+    release_events, stale_modifiers, stuck_after_blocked_release, swallow_modifier_event,
+    BlockingHotkeys, RECONCILABLE,
 };
 use crate::types::{Key, KeyEvent, Modifiers};
 
 use super::keycode::{is_altgr_phantom_ctrl, map_key, vk_to_modifier};
 
 const HOOK_LOOP_TIMEOUT_MS: u32 = 10;
+
+/// Voice patch : délai avant de vérifier qu'un relâchement de modificateur bloqué par le hook
+/// a bien atteint le système. Laisse le temps au relâchement renvoyé après un masque
+/// (`send_mask_then_release`) d'être traité.
+const BLOCKED_RELEASE_CHECK_DELAY: Duration = Duration::from_millis(100);
 
 /// Modificateurs dont un appui-relâchement isolé fait activer un menu par le shell :
 /// Win ouvre le menu Démarrer, Alt donne le focus à la barre de menus de la fenêtre active.
@@ -107,6 +114,10 @@ struct HookContext {
     /// GetAsyncKeyState signale ces touches comme relâchées tant qu'elles sont
     /// maintenues. La réconciliation les compte plutôt comme maintenues (ticket amont #2398).
     swallowed_modifiers: Modifiers,
+    /// Voice patch : modificateurs dont le hook a bloqué le relâchement, à vérifier à
+    /// `release_check_at` (voir `repair_blocked_releases`).
+    blocked_releases: Modifiers,
+    release_check_at: Option<Instant>,
 }
 
 thread_local! {
@@ -436,6 +447,8 @@ pub(crate) fn spawn(blocking_hotkeys: Option<BlockingHotkeys>) -> Result<Windows
                 altgr_phantom_ctrl: false,
                 menu_mask_sent: false,
                 swallowed_modifiers: Modifiers::empty(),
+                blocked_releases: Modifiers::empty(),
+                release_check_at: None,
             });
         });
 
@@ -512,6 +525,8 @@ pub(crate) fn spawn(blocking_hotkeys: Option<BlockingHotkeys>) -> Result<Windows
                     }
                 }
             }
+
+            repair_blocked_releases();
 
             // Attend des messages ou le délai : contrairement à thread::sleep, revient
             // dès qu'un message arrive, donc les rappels du hook ne sont jamais retardés.
@@ -711,6 +726,13 @@ unsafe extern "system" fn keyboard_hook_proc(code: i32, wparam: WPARAM, lparam: 
                 {
                     should_block = true;
                     release_after_mask = Some((vk_code, is_extended));
+                }
+
+                // Voice patch : un relâchement bloqué doit quand même finir par atteindre
+                // le système, sinon la touche y reste enfoncée (voir `repair_blocked_releases`).
+                if !is_key_down && changed && should_block {
+                    ctx.blocked_releases |= modifier;
+                    ctx.release_check_at = Some(Instant::now() + BLOCKED_RELEASE_CHECK_DELAY);
                 }
 
                 if changed {
@@ -982,6 +1004,40 @@ fn send_mask_then_release(vk: u16, extended: bool) {
     let sent = unsafe { SendInput(&inputs, std::mem::size_of::<INPUT>() as i32) };
     if sent != inputs.len() as u32 {
         eprintln!("voice-keys: menu mask before release failed");
+    }
+}
+
+/// Voice patch : touches de modificateur à code étendu (préfixe E0 du scancode).
+fn is_extended_modifier(vk: VIRTUAL_KEY) -> bool {
+    matches!(vk, VK_LWIN | VK_RWIN | VK_RCONTROL | VK_RMENU)
+}
+
+/// Voice patch : vérifie, une fois le délai passé, que chaque relâchement de modificateur
+/// bloqué par le hook a bien atteint le système, et relâche sinon la touche (derrière un
+/// masque, pour que le relâchement de Win n'ouvre pas le menu Démarrer). Appelée par la
+/// boucle de messages, hors de tout rappel du hook. Les relâchements injectés portent le
+/// marqueur du masque, donc le hook les laisse passer sans les compter.
+fn repair_blocked_releases() {
+    let stuck = HOOK_CONTEXT.with(|ctx_cell| {
+        let mut ctx_ref = ctx_cell.borrow_mut();
+        let ctx = ctx_ref.as_mut()?;
+        if Instant::now() < ctx.release_check_at? {
+            return None;
+        }
+        ctx.release_check_at = None;
+        let blocked = std::mem::replace(&mut ctx.blocked_releases, Modifiers::empty());
+        Some(stuck_after_blocked_release(
+            blocked,
+            ctx.current_modifiers,
+            physical_modifiers(),
+        ))
+    });
+    let Some(stuck) = stuck else { return };
+    for (vk, modifier) in MODIFIER_KEYS {
+        if stuck.contains(modifier) {
+            send_mask_then_release(vk.0, is_extended_modifier(vk));
+            eprintln!("voice-keys: released a modifier left stuck after a blocked release");
+        }
     }
 }
 
@@ -1269,6 +1325,8 @@ mod tests {
             altgr_phantom_ctrl: false,
             menu_mask_sent: true,
             swallowed_modifiers: Modifiers::empty(),
+            blocked_releases: Modifiers::empty(),
+            release_check_at: None,
         };
         reconcile_modifiers(&mut ctx);
         assert_eq!(ctx.current_modifiers, Modifiers::empty());
@@ -1294,6 +1352,8 @@ mod tests {
             altgr_phantom_ctrl: false,
             menu_mask_sent: false,
             swallowed_modifiers: Modifiers::OPT_LEFT,
+            blocked_releases: Modifiers::empty(),
+            release_check_at: None,
         };
         reconcile_modifiers(&mut ctx);
         assert_eq!(ctx.current_modifiers, Modifiers::OPT_LEFT);
@@ -1313,6 +1373,8 @@ mod tests {
             altgr_phantom_ctrl: false,
             menu_mask_sent: false,
             swallowed_modifiers: Modifiers::OPT_LEFT,
+            blocked_releases: Modifiers::empty(),
+            release_check_at: None,
         };
         reconcile_modifiers(&mut ctx);
         assert_eq!(ctx.current_modifiers, Modifiers::OPT_LEFT);
@@ -1334,6 +1396,8 @@ mod tests {
                 altgr_phantom_ctrl: false,
                 menu_mask_sent: false,
                 swallowed_modifiers: Modifiers::OPT_LEFT,
+                blocked_releases: Modifiers::empty(),
+                release_check_at: None,
             });
         });
         reconcile_modifiers_in_context();

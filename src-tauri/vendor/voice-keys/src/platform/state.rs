@@ -85,6 +85,63 @@ pub fn swallow_modifier_event(
     swallowed.contains(modifier)
 }
 
+/// Voice patch : modificateurs dont le hook a bloqué le relâchement et que le système
+/// croit encore enfoncés, alors que l'utilisateur ne les a pas appuyés de nouveau.
+///
+/// Un hook bas niveau qui répond en retard voit sa décision ignorée : Windows laisse passer
+/// l'appui que le hook voulait avaler. Si le hook avale ensuite le relâchement, ou si le
+/// relâchement qu'il renvoie après un masque se perd, la touche reste enfoncée pour tout
+/// le système et chaque frappe devient un raccourci (Win+lettre). `blocked` : relâchements
+/// bloqués par le hook ; `tracked` : touches que le hook voit maintenues maintenant ;
+/// `logical` : touches que le système croit enfoncées (GetAsyncKeyState).
+pub fn stuck_after_blocked_release(
+    blocked: Modifiers,
+    tracked: Modifiers,
+    logical: Modifiers,
+) -> Modifiers {
+    blocked & !tracked & logical
+}
+
+#[cfg(test)]
+mod stuck_tests {
+    use super::*;
+
+    const WIN: Modifiers = Modifiers::CMD_LEFT;
+    const CTRL: Modifiers = Modifiers::CTRL_LEFT;
+
+    #[test]
+    fn a_blocked_release_the_system_still_holds_is_stuck() {
+        // Appui sur Win passé malgré le hook (réponse en retard), relâchement avalé.
+        assert_eq!(stuck_after_blocked_release(WIN, CTRL, WIN | CTRL), WIN);
+    }
+
+    #[test]
+    fn a_blocked_release_the_system_never_saw_pressed_is_fine() {
+        // Cas normal : l'appui avait été avalé aussi, le système n'a rien vu.
+        assert_eq!(
+            stuck_after_blocked_release(WIN, Modifiers::empty(), Modifiers::empty()),
+            Modifiers::empty()
+        );
+    }
+
+    #[test]
+    fn a_key_pressed_again_is_left_to_the_user() {
+        assert_eq!(
+            stuck_after_blocked_release(WIN, WIN, WIN),
+            Modifiers::empty()
+        );
+    }
+
+    #[test]
+    fn only_blocked_releases_are_repaired() {
+        // Ctrl enfoncé pour le système sans relâchement bloqué : rien à corriger ici.
+        assert_eq!(
+            stuck_after_blocked_release(WIN, Modifiers::empty(), WIN | CTRL),
+            WIN
+        );
+    }
+}
+
 #[cfg(test)]
 mod swallow_tests {
     use super::*;
