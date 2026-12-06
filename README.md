@@ -23,7 +23,7 @@ Interface en français. La langue de transcription est le français.
 
 ## Installation
 
-1. Télécharge `Voice_0.1.1_x64-setup.exe` depuis la page des versions (Releases) du dépôt.
+1. Télécharge `Voice_0.1.1_x64-setup.exe` depuis la [dernière version publiée](https://github.com/GB81160/voice/releases/latest) (section Releases du dépôt).
 2. Lance-le. L'installateur n'est pas signé : Windows SmartScreen affiche « Windows a protégé votre ordinateur ». Clique sur « Informations complémentaires », puis « Exécuter quand même ».
 3. L'installation se fait pour ton compte Windows, sans droits administrateur, dans `%LOCALAPPDATA%\Voice`.
 4. Au premier lancement, choisis un modèle de transcription et, si tu veux le nettoyage par IA, un modèle de langue. Voice les télécharge et vérifie leur empreinte SHA-256.
